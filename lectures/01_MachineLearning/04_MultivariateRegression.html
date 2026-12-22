@@ -471,24 +471,24 @@ Some Lessons from iris
 <div id="imports" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="im">import</span> torch</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div id="get_iris_data" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get iris data from sklearn</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> datasets.load_iris() </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># forth column</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensors</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.float32).unsqueeze(<span class="dv">1</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a><span class="co"># get iris data from sklearn</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a>iris <span class="op">=</span> datasets.load_iris() </span>
+<span id="cb2-3"><a href="#cb2-3"></a>X <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
+<span id="cb2-4"><a href="#cb2-4"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># forth column</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a></span>
+<span id="cb2-6"><a href="#cb2-6"></a><span class="co"># convert to tensors</span></span>
+<span id="cb2-7"><a href="#cb2-7"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb2-8"><a href="#cb2-8"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.float32).unsqueeze(<span class="dv">1</span>)</span>
+<span id="cb2-9"><a href="#cb2-9"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>X.shape = torch.Size([150, 3]), y.shape = torch.Size([150, 1])</code></pre>
@@ -501,27 +501,27 @@ Some Lessons from iris
 <div id="multivariate_model" class="cell" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n_epochs <span class="op">=</span> <span class="dv">1000</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">1</span>)  <span class="co"># only change: n_in = 3, n_out = 1</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># all below as before</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> nn.MSELoss()  <span class="co"># MSE!</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> model(X) </span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(y_pred, y)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.item())</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">## Notice more weights</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a>n_epochs <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb4-2"><a href="#cb4-2"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">1</span>)  <span class="co"># only change: n_in = 3, n_out = 1</span></span>
+<span id="cb4-3"><a href="#cb4-3"></a></span>
+<span id="cb4-4"><a href="#cb4-4"></a><span class="co"># all below as before</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>loss_func <span class="op">=</span> nn.MSELoss()  <span class="co"># MSE!</span></span>
+<span id="cb4-6"><a href="#cb4-6"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
+<span id="cb4-7"><a href="#cb4-7"></a></span>
+<span id="cb4-8"><a href="#cb4-8"></a>model.train()</span>
+<span id="cb4-9"><a href="#cb4-9"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
+<span id="cb4-10"><a href="#cb4-10"></a>    y_pred <span class="op">=</span> model(X) </span>
+<span id="cb4-11"><a href="#cb4-11"></a>    loss <span class="op">=</span> loss_func(y_pred, y)</span>
+<span id="cb4-12"><a href="#cb4-12"></a>    optimizer.zero_grad()</span>
+<span id="cb4-13"><a href="#cb4-13"></a>    loss.backward()</span>
+<span id="cb4-14"><a href="#cb4-14"></a>    optimizer.step()</span>
+<span id="cb4-15"><a href="#cb4-15"></a></span>
+<span id="cb4-16"><a href="#cb4-16"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.item())</span>
+<span id="cb4-18"><a href="#cb4-18"></a></span>
+<span id="cb4-19"><a href="#cb4-19"></a><span class="co">## Notice more weights</span></span>
+<span id="cb4-20"><a href="#cb4-20"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
+<span id="cb4-21"><a href="#cb4-21"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fitted parameters:
@@ -537,20 +537,20 @@ Loss:  tensor(0.0857, grad_fn=&lt;MseLossBackward0&gt;)</code></pre>
 <div id="cell-prediction_plot" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  y_pred <span class="op">=</span> model(X)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Truth vs Predictions. Loss = MSE = </span><span class="sc">{</span>loss<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>plt.plot(y_pred, y, <span class="st">'o'</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>plt.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"orange"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"y_pred = f(x)"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y_true"</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb6-2"><a href="#cb6-2"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb6-3"><a href="#cb6-3"></a>  y_pred <span class="op">=</span> model(X)</span>
+<span id="cb6-4"><a href="#cb6-4"></a></span>
+<span id="cb6-5"><a href="#cb6-5"></a></span>
+<span id="cb6-6"><a href="#cb6-6"></a>title_str <span class="op">=</span> <span class="ss">f"Truth vs Predictions. Loss = MSE = </span><span class="sc">{</span>loss<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb6-7"><a href="#cb6-7"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb6-8"><a href="#cb6-8"></a>plt.plot(y_pred, y, <span class="st">'o'</span>)</span>
+<span id="cb6-9"><a href="#cb6-9"></a>plt.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"orange"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb6-10"><a href="#cb6-10"></a>plt.xlabel(<span class="st">"y_pred = f(x)"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11"></a>plt.ylabel(<span class="st">"y_true"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12"></a>plt.title(title_str)</span>
+<span id="cb6-13"><a href="#cb6-13"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb6-14"><a href="#cb6-14"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1030,171 +1030,171 @@ Loss:  tensor(0.0857, grad_fn=&lt;MseLossBackward0&gt;)</code></pre>
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Multivariate Linear Regression</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="an">draft:</span><span class="co"> false</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">  - multivariate regression</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">  - iris</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> "images/neuron_multivariate.jpeg"</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Handle multiple inputs</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="al">![A simple `neuron` calculating a simple linear function.](images/neuron_linear.jpeg)</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>::: callout-warning</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="fu">### Some Lessons from iris</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>There is no perfect fit because real data is noisy. In general: MSE $\ne 0$</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Models are ignorant:  What is the Petal.Width for Petal.Length = -1cm ?</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Models are not necessarily causal</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"All models are wrong, some are useful"</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Assessments of predicted performance should invoke some left out data (test set)</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## Generalization: more input variables</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="al">![A simple `neuron` receiving multiple inputs - and calculating a linear function.](images/neuron_multivariate.jpeg)</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: imports</span></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: iris_scatter</span></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> ListedColormap, BoundaryNorm</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> datasets.load_iris() </span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>ix, iy <span class="op">=</span> <span class="dv">2</span>,<span class="dv">3</span>       <span class="co"># you might want to chose different columns</span></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> iris.data[:,ix] <span class="co"># first three columns  </span></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.data[:,iy]  <span class="co"># forth column (petal.width)</span></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> iris.target     <span class="co"># species label</span></span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>sn <span class="op">=</span> iris.target_names</span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> plt.cm.tab10.colors[:<span class="dv">3</span>]  <span class="co"># take first 3 tab10 colors</span></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>cmap <span class="op">=</span> ListedColormap(colors)</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>norm <span class="op">=</span> BoundaryNorm(<span class="bu">range</span>(<span class="bu">len</span>(sn)<span class="op">+</span><span class="dv">1</span>), cmap.N)</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> plt.scatter(x, y, c<span class="op">=</span>s, cmap<span class="op">=</span><span class="st">"tab10"</span>, norm<span class="op">=</span>norm, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>plt.xlabel(iris.feature_names[ix])</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>plt.ylabel(iris.feature_names[iy])</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>cbar <span class="op">=</span> plt.colorbar(sc, ticks<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>])</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>cbar.ax.set_yticklabels(sn)</span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>cbar.set_label(<span class="st">"Species"</span>)</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sklearn_multivariate</span></span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error, r2_score</span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="co"># model definition</span></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>lm <span class="op">=</span> linear_model.LinearRegression()  </span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="co"># data reshape (for model / fit)</span></span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># fourth column</span></span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x.shape = </span><span class="sc">{</span>x<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a><span class="co"># model training = fitting</span></span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>lm.fit(x, y)       </span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="co"># model parameters</span></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters   '</span>, lm.intercept_, lm.coef_) </span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a><span class="co"># model predictions</span></span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> lm.predict(x)                   </span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a><span class="co"># model evaluation</span></span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>MSE <span class="op">=</span> mean_squared_error(y, yp)</span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>R2  <span class="op">=</span> r2_score(y,yp)        </span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error: '</span>, MSE)</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'R2 (Coef of Determination: '</span>, R2)</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: get_iris_data</span></span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="co"># get iris data from sklearn</span></span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> datasets.load_iris() </span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># forth column</span></span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensors</span></span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.float32).unsqueeze(<span class="dv">1</span>)</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model Training</span></span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>... requires **minimal changes** to pytorch code</span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: multivariate_model</span></span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>n_epochs <span class="op">=</span> <span class="dv">1000</span></span>
-<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">1</span>)  <span class="co"># only change: n_in = 3, n_out = 1</span></span>
-<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="co"># all below as before</span></span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> nn.MSELoss()  <span class="co"># MSE!</span></span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
-<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> model(X) </span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(y_pred, y)</span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
-<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.item())</span>
-<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a><span class="co">## Notice more weights</span></span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## Predict and Plot</span></span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>Now the predicted values <span class="in">`y_pred`</span> depend on multiple inputs high-dimensional inputs <span class="in">`x`</span>.</span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>It's convenient to plot the true value <span class="in">`y_true`</span> against <span class="in">`y_pred`</span> = f(x).</span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: prediction_plot</span></span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>  y_pred <span class="op">=</span> model(X)</span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Truth vs Predictions. Loss = MSE = </span><span class="sc">{</span>loss<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a>plt.plot(y_pred, y, <span class="st">'o'</span>)</span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>plt.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"orange"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"y_pred = f(x)"</span>)</span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y_true"</span>)</span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a></span>
+<div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="an">title:</span><span class="co"> Multivariate Linear Regression</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a><span class="an">draft:</span><span class="co"> false</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a><span class="an">categories:</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a><span class="co">  - multivariate regression</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a><span class="co">  - iris</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a><span class="an">image:</span><span class="co"> "images/neuron_multivariate.jpeg"</span></span>
+<span id="cb7-9"><a href="#cb7-9"></a><span class="an">description:</span><span class="co"> Handle multiple inputs</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a><span class="co">---</span></span>
+<span id="cb7-11"><a href="#cb7-11"></a></span>
+<span id="cb7-12"><a href="#cb7-12"></a><span class="fu">## Summary</span></span>
+<span id="cb7-13"><a href="#cb7-13"></a></span>
+<span id="cb7-14"><a href="#cb7-14"></a><span class="al">![A simple `neuron` calculating a simple linear function.](images/neuron_linear.jpeg)</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a></span>
+<span id="cb7-16"><a href="#cb7-16"></a>::: callout-warning</span>
+<span id="cb7-17"><a href="#cb7-17"></a><span class="fu">### Some Lessons from iris</span></span>
+<span id="cb7-18"><a href="#cb7-18"></a><span class="ss">- </span>There is no perfect fit because real data is noisy. In general: MSE $\ne 0$</span>
+<span id="cb7-19"><a href="#cb7-19"></a><span class="ss">- </span>Models are ignorant:  What is the Petal.Width for Petal.Length = -1cm ?</span>
+<span id="cb7-20"><a href="#cb7-20"></a><span class="ss">- </span>Models are not necessarily causal</span>
+<span id="cb7-21"><a href="#cb7-21"></a><span class="ss">- </span>"All models are wrong, some are useful"</span>
+<span id="cb7-22"><a href="#cb7-22"></a><span class="ss">- </span>Assessments of predicted performance should invoke some left out data (test set)</span>
+<span id="cb7-23"><a href="#cb7-23"></a>:::</span>
+<span id="cb7-24"><a href="#cb7-24"></a></span>
+<span id="cb7-25"><a href="#cb7-25"></a><span class="fu">## Generalization: more input variables</span></span>
+<span id="cb7-26"><a href="#cb7-26"></a><span class="al">![A simple `neuron` receiving multiple inputs - and calculating a linear function.](images/neuron_multivariate.jpeg)</span></span>
+<span id="cb7-27"><a href="#cb7-27"></a></span>
+<span id="cb7-30"><a href="#cb7-30"></a><span class="in">```{python}</span></span>
+<span id="cb7-31"><a href="#cb7-31"></a><span class="co">#| label: imports</span></span>
+<span id="cb7-32"><a href="#cb7-32"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-33"><a href="#cb7-33"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
+<span id="cb7-34"><a href="#cb7-34"></a><span class="im">import</span> torch</span>
+<span id="cb7-35"><a href="#cb7-35"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-36"><a href="#cb7-36"></a><span class="in">```</span></span>
+<span id="cb7-37"><a href="#cb7-37"></a></span>
+<span id="cb7-38"><a href="#cb7-38"></a></span>
+<span id="cb7-39"><a href="#cb7-39"></a></span>
+<span id="cb7-42"><a href="#cb7-42"></a><span class="in">```{python}</span></span>
+<span id="cb7-43"><a href="#cb7-43"></a><span class="co">#| label: iris_scatter</span></span>
+<span id="cb7-44"><a href="#cb7-44"></a><span class="co">#| echo: false</span></span>
+<span id="cb7-45"><a href="#cb7-45"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-46"><a href="#cb7-46"></a></span>
+<span id="cb7-47"><a href="#cb7-47"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> ListedColormap, BoundaryNorm</span>
+<span id="cb7-48"><a href="#cb7-48"></a></span>
+<span id="cb7-49"><a href="#cb7-49"></a>iris <span class="op">=</span> datasets.load_iris() </span>
+<span id="cb7-50"><a href="#cb7-50"></a>ix, iy <span class="op">=</span> <span class="dv">2</span>,<span class="dv">3</span>       <span class="co"># you might want to chose different columns</span></span>
+<span id="cb7-51"><a href="#cb7-51"></a>x <span class="op">=</span> iris.data[:,ix] <span class="co"># first three columns  </span></span>
+<span id="cb7-52"><a href="#cb7-52"></a>y <span class="op">=</span> iris.data[:,iy]  <span class="co"># forth column (petal.width)</span></span>
+<span id="cb7-53"><a href="#cb7-53"></a>s <span class="op">=</span> iris.target     <span class="co"># species label</span></span>
+<span id="cb7-54"><a href="#cb7-54"></a>sn <span class="op">=</span> iris.target_names</span>
+<span id="cb7-55"><a href="#cb7-55"></a></span>
+<span id="cb7-56"><a href="#cb7-56"></a>colors <span class="op">=</span> plt.cm.tab10.colors[:<span class="dv">3</span>]  <span class="co"># take first 3 tab10 colors</span></span>
+<span id="cb7-57"><a href="#cb7-57"></a>cmap <span class="op">=</span> ListedColormap(colors)</span>
+<span id="cb7-58"><a href="#cb7-58"></a>norm <span class="op">=</span> BoundaryNorm(<span class="bu">range</span>(<span class="bu">len</span>(sn)<span class="op">+</span><span class="dv">1</span>), cmap.N)</span>
+<span id="cb7-59"><a href="#cb7-59"></a></span>
+<span id="cb7-60"><a href="#cb7-60"></a>sc <span class="op">=</span> plt.scatter(x, y, c<span class="op">=</span>s, cmap<span class="op">=</span><span class="st">"tab10"</span>, norm<span class="op">=</span>norm, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb7-61"><a href="#cb7-61"></a>plt.xlabel(iris.feature_names[ix])</span>
+<span id="cb7-62"><a href="#cb7-62"></a>plt.ylabel(iris.feature_names[iy])</span>
+<span id="cb7-63"><a href="#cb7-63"></a>cbar <span class="op">=</span> plt.colorbar(sc, ticks<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>])</span>
+<span id="cb7-64"><a href="#cb7-64"></a>cbar.ax.set_yticklabels(sn)</span>
+<span id="cb7-65"><a href="#cb7-65"></a>cbar.set_label(<span class="st">"Species"</span>)</span>
+<span id="cb7-66"><a href="#cb7-66"></a>plt.show()</span>
+<span id="cb7-67"><a href="#cb7-67"></a><span class="in">```</span></span>
+<span id="cb7-68"><a href="#cb7-68"></a></span>
+<span id="cb7-71"><a href="#cb7-71"></a><span class="in">```{python}</span></span>
+<span id="cb7-72"><a href="#cb7-72"></a><span class="co">#| label: sklearn_multivariate</span></span>
+<span id="cb7-73"><a href="#cb7-73"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-74"><a href="#cb7-74"></a><span class="co">#| echo: false</span></span>
+<span id="cb7-75"><a href="#cb7-75"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-76"><a href="#cb7-76"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
+<span id="cb7-77"><a href="#cb7-77"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error, r2_score</span>
+<span id="cb7-78"><a href="#cb7-78"></a></span>
+<span id="cb7-79"><a href="#cb7-79"></a><span class="co"># model definition</span></span>
+<span id="cb7-80"><a href="#cb7-80"></a>lm <span class="op">=</span> linear_model.LinearRegression()  </span>
+<span id="cb7-81"><a href="#cb7-81"></a></span>
+<span id="cb7-82"><a href="#cb7-82"></a><span class="co"># data reshape (for model / fit)</span></span>
+<span id="cb7-83"><a href="#cb7-83"></a>x <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
+<span id="cb7-84"><a href="#cb7-84"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># fourth column</span></span>
+<span id="cb7-85"><a href="#cb7-85"></a><span class="bu">print</span>(<span class="ss">f"x.shape = </span><span class="sc">{</span>x<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-86"><a href="#cb7-86"></a></span>
+<span id="cb7-87"><a href="#cb7-87"></a><span class="co"># model training = fitting</span></span>
+<span id="cb7-88"><a href="#cb7-88"></a>lm.fit(x, y)       </span>
+<span id="cb7-89"><a href="#cb7-89"></a></span>
+<span id="cb7-90"><a href="#cb7-90"></a><span class="co"># model parameters</span></span>
+<span id="cb7-91"><a href="#cb7-91"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters   '</span>, lm.intercept_, lm.coef_) </span>
+<span id="cb7-92"><a href="#cb7-92"></a></span>
+<span id="cb7-93"><a href="#cb7-93"></a><span class="co"># model predictions</span></span>
+<span id="cb7-94"><a href="#cb7-94"></a>yp <span class="op">=</span> lm.predict(x)                   </span>
+<span id="cb7-95"><a href="#cb7-95"></a></span>
+<span id="cb7-96"><a href="#cb7-96"></a><span class="co"># model evaluation</span></span>
+<span id="cb7-97"><a href="#cb7-97"></a>MSE <span class="op">=</span> mean_squared_error(y, yp)</span>
+<span id="cb7-98"><a href="#cb7-98"></a>R2  <span class="op">=</span> r2_score(y,yp)        </span>
+<span id="cb7-99"><a href="#cb7-99"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error: '</span>, MSE)</span>
+<span id="cb7-100"><a href="#cb7-100"></a><span class="bu">print</span>(<span class="st">'R2 (Coef of Determination: '</span>, R2)</span>
+<span id="cb7-101"><a href="#cb7-101"></a><span class="in">```</span></span>
+<span id="cb7-102"><a href="#cb7-102"></a></span>
+<span id="cb7-105"><a href="#cb7-105"></a><span class="in">```{python}</span></span>
+<span id="cb7-106"><a href="#cb7-106"></a><span class="co">#| label: get_iris_data</span></span>
+<span id="cb7-107"><a href="#cb7-107"></a></span>
+<span id="cb7-108"><a href="#cb7-108"></a><span class="co"># get iris data from sklearn</span></span>
+<span id="cb7-109"><a href="#cb7-109"></a>iris <span class="op">=</span> datasets.load_iris() </span>
+<span id="cb7-110"><a href="#cb7-110"></a>X <span class="op">=</span> iris.data[:,:<span class="dv">3</span>] <span class="co"># first three columns  </span></span>
+<span id="cb7-111"><a href="#cb7-111"></a>y <span class="op">=</span> iris.data[:,<span class="dv">3</span>]  <span class="co"># forth column</span></span>
+<span id="cb7-112"><a href="#cb7-112"></a></span>
+<span id="cb7-113"><a href="#cb7-113"></a><span class="co"># convert to tensors</span></span>
+<span id="cb7-114"><a href="#cb7-114"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb7-115"><a href="#cb7-115"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.float32).unsqueeze(<span class="dv">1</span>)</span>
+<span id="cb7-116"><a href="#cb7-116"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-117"><a href="#cb7-117"></a><span class="in">```</span></span>
+<span id="cb7-118"><a href="#cb7-118"></a></span>
+<span id="cb7-119"><a href="#cb7-119"></a><span class="fu">## Model Training</span></span>
+<span id="cb7-120"><a href="#cb7-120"></a></span>
+<span id="cb7-121"><a href="#cb7-121"></a>... requires **minimal changes** to pytorch code</span>
+<span id="cb7-124"><a href="#cb7-124"></a><span class="in">```{python}</span></span>
+<span id="cb7-125"><a href="#cb7-125"></a><span class="co">#| label: multivariate_model</span></span>
+<span id="cb7-126"><a href="#cb7-126"></a></span>
+<span id="cb7-127"><a href="#cb7-127"></a>n_epochs <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb7-128"><a href="#cb7-128"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">1</span>)  <span class="co"># only change: n_in = 3, n_out = 1</span></span>
+<span id="cb7-129"><a href="#cb7-129"></a></span>
+<span id="cb7-130"><a href="#cb7-130"></a><span class="co"># all below as before</span></span>
+<span id="cb7-131"><a href="#cb7-131"></a>loss_func <span class="op">=</span> nn.MSELoss()  <span class="co"># MSE!</span></span>
+<span id="cb7-132"><a href="#cb7-132"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
+<span id="cb7-133"><a href="#cb7-133"></a></span>
+<span id="cb7-134"><a href="#cb7-134"></a>model.train()</span>
+<span id="cb7-135"><a href="#cb7-135"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
+<span id="cb7-136"><a href="#cb7-136"></a>    y_pred <span class="op">=</span> model(X) </span>
+<span id="cb7-137"><a href="#cb7-137"></a>    loss <span class="op">=</span> loss_func(y_pred, y)</span>
+<span id="cb7-138"><a href="#cb7-138"></a>    optimizer.zero_grad()</span>
+<span id="cb7-139"><a href="#cb7-139"></a>    loss.backward()</span>
+<span id="cb7-140"><a href="#cb7-140"></a>    optimizer.step()</span>
+<span id="cb7-141"><a href="#cb7-141"></a></span>
+<span id="cb7-142"><a href="#cb7-142"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
+<span id="cb7-143"><a href="#cb7-143"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.item())</span>
+<span id="cb7-144"><a href="#cb7-144"></a></span>
+<span id="cb7-145"><a href="#cb7-145"></a><span class="co">## Notice more weights</span></span>
+<span id="cb7-146"><a href="#cb7-146"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
+<span id="cb7-147"><a href="#cb7-147"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span>
+<span id="cb7-148"><a href="#cb7-148"></a><span class="in">```</span></span>
+<span id="cb7-149"><a href="#cb7-149"></a></span>
+<span id="cb7-150"><a href="#cb7-150"></a></span>
+<span id="cb7-151"><a href="#cb7-151"></a><span class="fu">## Predict and Plot</span></span>
+<span id="cb7-152"><a href="#cb7-152"></a></span>
+<span id="cb7-153"><a href="#cb7-153"></a>Now the predicted values <span class="in">`y_pred`</span> depend on multiple inputs high-dimensional inputs <span class="in">`x`</span>.</span>
+<span id="cb7-154"><a href="#cb7-154"></a>It's convenient to plot the true value <span class="in">`y_true`</span> against <span class="in">`y_pred`</span> = f(x).</span>
+<span id="cb7-155"><a href="#cb7-155"></a></span>
+<span id="cb7-158"><a href="#cb7-158"></a><span class="in">```{python}</span></span>
+<span id="cb7-159"><a href="#cb7-159"></a><span class="co">#| label: prediction_plot</span></span>
+<span id="cb7-160"><a href="#cb7-160"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb7-161"><a href="#cb7-161"></a></span>
+<span id="cb7-162"><a href="#cb7-162"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb7-163"><a href="#cb7-163"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb7-164"><a href="#cb7-164"></a>  y_pred <span class="op">=</span> model(X)</span>
+<span id="cb7-165"><a href="#cb7-165"></a></span>
+<span id="cb7-166"><a href="#cb7-166"></a></span>
+<span id="cb7-167"><a href="#cb7-167"></a>title_str <span class="op">=</span> <span class="ss">f"Truth vs Predictions. Loss = MSE = </span><span class="sc">{</span>loss<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb7-168"><a href="#cb7-168"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb7-169"><a href="#cb7-169"></a>plt.plot(y_pred, y, <span class="st">'o'</span>)</span>
+<span id="cb7-170"><a href="#cb7-170"></a>plt.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"orange"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb7-171"><a href="#cb7-171"></a>plt.xlabel(<span class="st">"y_pred = f(x)"</span>)</span>
+<span id="cb7-172"><a href="#cb7-172"></a>plt.ylabel(<span class="st">"y_true"</span>)</span>
+<span id="cb7-173"><a href="#cb7-173"></a>plt.title(title_str)</span>
+<span id="cb7-174"><a href="#cb7-174"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb7-175"><a href="#cb7-175"></a>plt.show()</span>
+<span id="cb7-176"><a href="#cb7-176"></a><span class="in">```</span></span>
+<span id="cb7-177"><a href="#cb7-177"></a></span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

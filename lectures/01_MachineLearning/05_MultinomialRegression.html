@@ -445,10 +445,10 @@ window.Quarto = {
 <div id="imports" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="im">import</span> torch</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 </section>
@@ -457,15 +457,15 @@ window.Quarto = {
 <div id="get_iris_data" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get iris data from sklearn</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> datasets.load_iris() </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> iris.data <span class="co"># all four columns  </span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.target  <span class="co"># forth column</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensors</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.<span class="bu">long</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a><span class="co"># get iris data from sklearn</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a>iris <span class="op">=</span> datasets.load_iris() </span>
+<span id="cb2-3"><a href="#cb2-3"></a>X <span class="op">=</span> iris.data <span class="co"># all four columns  </span></span>
+<span id="cb2-4"><a href="#cb2-4"></a>y <span class="op">=</span> iris.target  <span class="co"># forth column</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a></span>
+<span id="cb2-6"><a href="#cb2-6"></a><span class="co"># convert to tensors</span></span>
+<span id="cb2-7"><a href="#cb2-7"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb2-8"><a href="#cb2-8"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.<span class="bu">long</span>)</span>
+<span id="cb2-9"><a href="#cb2-9"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>X.shape = torch.Size([150, 4]), y.shape = torch.Size([150])</code></pre>
@@ -478,28 +478,28 @@ window.Quarto = {
 <div id="multivariate_model" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n_epochs <span class="op">=</span> <span class="dv">10000</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">3</span>)  <span class="co"># change: n_in = 4 (features), n_out = 3 (classes)</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> nn.CrossEntropyLoss()  <span class="co"># Cross-Entropy</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># all below as before</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># model predictions are interpreted as z = logits</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> model(X)  </span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(z, y)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.detach().numpy())</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">## Notice more weights</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a>n_epochs <span class="op">=</span> <span class="dv">10000</span></span>
+<span id="cb4-2"><a href="#cb4-2"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">3</span>)  <span class="co"># change: n_in = 4 (features), n_out = 3 (classes)</span></span>
+<span id="cb4-3"><a href="#cb4-3"></a>loss_func <span class="op">=</span> nn.CrossEntropyLoss()  <span class="co"># Cross-Entropy</span></span>
+<span id="cb4-4"><a href="#cb4-4"></a></span>
+<span id="cb4-5"><a href="#cb4-5"></a><span class="co"># all below as before</span></span>
+<span id="cb4-6"><a href="#cb4-6"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
+<span id="cb4-7"><a href="#cb4-7"></a></span>
+<span id="cb4-8"><a href="#cb4-8"></a>model.train()</span>
+<span id="cb4-9"><a href="#cb4-9"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
+<span id="cb4-10"><a href="#cb4-10"></a>    <span class="co"># model predictions are interpreted as z = logits</span></span>
+<span id="cb4-11"><a href="#cb4-11"></a>    z <span class="op">=</span> model(X)  </span>
+<span id="cb4-12"><a href="#cb4-12"></a>    loss <span class="op">=</span> loss_func(z, y)</span>
+<span id="cb4-13"><a href="#cb4-13"></a>    optimizer.zero_grad()</span>
+<span id="cb4-14"><a href="#cb4-14"></a>    loss.backward()</span>
+<span id="cb4-15"><a href="#cb4-15"></a>    optimizer.step()</span>
+<span id="cb4-16"><a href="#cb4-16"></a></span>
+<span id="cb4-17"><a href="#cb4-17"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
+<span id="cb4-18"><a href="#cb4-18"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.detach().numpy())</span>
+<span id="cb4-19"><a href="#cb4-19"></a></span>
+<span id="cb4-20"><a href="#cb4-20"></a><span class="co">## Notice more weights</span></span>
+<span id="cb4-21"><a href="#cb4-21"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
+<span id="cb4-22"><a href="#cb4-22"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fitted parameters:
@@ -558,19 +558,19 @@ L = \frac{1}{N} \sum_i \mathcal{L}(\mathbf{y}_i, \mathbf{p}_i)
 <div id="prediction_plot" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> model(X)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    y_prob <span class="op">=</span> z.softmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="co"># for easier interpretation</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> z.argmax(dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># class predition = largest logit</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    acc <span class="op">=</span> (y_pred <span class="op">==</span> y).<span class="bu">float</span>().mean().item()</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_true:     '</span>, y[:<span class="dv">3</span>])</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'z (logits): '</span>, z[:<span class="dv">3</span>])</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_prob:     '</span>, y_prob[:<span class="dv">3</span>])</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_pred:     '</span>, y_pred[:<span class="dv">3</span>])</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n\n</span><span class="ss">Training accuracy: </span><span class="sc">{</span>acc<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb6-2"><a href="#cb6-2"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb6-3"><a href="#cb6-3"></a>    z <span class="op">=</span> model(X)</span>
+<span id="cb6-4"><a href="#cb6-4"></a>    y_prob <span class="op">=</span> z.softmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="co"># for easier interpretation</span></span>
+<span id="cb6-5"><a href="#cb6-5"></a>    y_pred <span class="op">=</span> z.argmax(dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># class predition = largest logit</span></span>
+<span id="cb6-6"><a href="#cb6-6"></a>    acc <span class="op">=</span> (y_pred <span class="op">==</span> y).<span class="bu">float</span>().mean().item()</span>
+<span id="cb6-7"><a href="#cb6-7"></a></span>
+<span id="cb6-8"><a href="#cb6-8"></a><span class="bu">print</span>(<span class="st">'y_true:     '</span>, y[:<span class="dv">3</span>])</span>
+<span id="cb6-9"><a href="#cb6-9"></a><span class="bu">print</span>(<span class="st">'z (logits): '</span>, z[:<span class="dv">3</span>])</span>
+<span id="cb6-10"><a href="#cb6-10"></a><span class="bu">print</span>(<span class="st">'y_prob:     '</span>, y_prob[:<span class="dv">3</span>])</span>
+<span id="cb6-11"><a href="#cb6-11"></a><span class="bu">print</span>(<span class="st">'y_pred:     '</span>, y_pred[:<span class="dv">3</span>])</span>
+<span id="cb6-12"><a href="#cb6-12"></a></span>
+<span id="cb6-13"><a href="#cb6-13"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n\n</span><span class="ss">Training accuracy: </span><span class="sc">{</span>acc<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>y_true:      tensor([0, 0, 0])
@@ -592,12 +592,12 @@ Training accuracy: 0.953</code></pre>
 <div id="cell-confusion_matrix" class="cell preview-image" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix, ConfusionMatrixDisplay, classification_report</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> confusion_matrix(y, y_pred.numpy())</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>disp <span class="op">=</span> ConfusionMatrixDisplay(confusion_matrix<span class="op">=</span>cm,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                              display_labels<span class="op">=</span>iris.target_names)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>disp.plot(cmap<span class="op">=</span><span class="st">'Blues'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix, ConfusionMatrixDisplay, classification_report</span>
+<span id="cb8-2"><a href="#cb8-2"></a></span>
+<span id="cb8-3"><a href="#cb8-3"></a>cm <span class="op">=</span> confusion_matrix(y, y_pred.numpy())</span>
+<span id="cb8-4"><a href="#cb8-4"></a>disp <span class="op">=</span> ConfusionMatrixDisplay(confusion_matrix<span class="op">=</span>cm,</span>
+<span id="cb8-5"><a href="#cb8-5"></a>                              display_labels<span class="op">=</span>iris.target_names)</span>
+<span id="cb8-6"><a href="#cb8-6"></a>disp.plot(cmap<span class="op">=</span><span class="st">'Blues'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -613,8 +613,8 @@ Training accuracy: 0.953</code></pre>
 <div id="classification_report" class="cell" data-execution_count="6">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>report <span class="op">=</span> classification_report(y, y_pred.numpy(), target_names<span class="op">=</span>iris.target_names)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a>report <span class="op">=</span> classification_report(y, y_pred.numpy(), target_names<span class="op">=</span>iris.target_names)</span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(report)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>              precision    recall  f1-score   support
@@ -1100,184 +1100,184 @@ weighted avg       0.96      0.95      0.95       150
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb11" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Multinomial Regression</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="an">draft:</span><span class="co"> false</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">  - multinomial regression</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">  - iris</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> "images/neuron_multinomial.jpeg"</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Handle multiple outputs</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Generalization: more output variables</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="al">![A `neuron layer` receiving multiple inputs - and calculating multiple outputs.](images/neuron_multinomial.jpeg)</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: imports</span></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get Iris data</span></span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: get_iris_data</span></span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="co"># get iris data from sklearn</span></span>
-<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> datasets.load_iris() </span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> iris.data <span class="co"># all four columns  </span></span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris.target  <span class="co"># forth column</span></span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensors</span></span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.<span class="bu">long</span>)</span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model Training</span></span>
-<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>... requires **minimal changes** to pytorch code</span>
-<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: multivariate_model</span></span>
-<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>n_epochs <span class="op">=</span> <span class="dv">10000</span></span>
-<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">3</span>)  <span class="co"># change: n_in = 4 (features), n_out = 3 (classes)</span></span>
-<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> nn.CrossEntropyLoss()  <span class="co"># Cross-Entropy</span></span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a><span class="co"># all below as before</span></span>
-<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
-<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>    <span class="co"># model predictions are interpreted as z = logits</span></span>
-<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> model(X)  </span>
-<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(z, y)</span>
-<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
-<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
-<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
-<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
-<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.detach().numpy())</span>
-<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a><span class="co">## Notice more weights</span></span>
-<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
-<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span>
-<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-75"><a href="#cb11-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Predict and Plot</span></span>
-<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a>Now the model predictions $z$ (logits) can be interpreted as</span>
-<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>probabilities, and the class with the maximal probability will be the class prediction.</span>
-<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a><span class="fu">### Converting logits to probabilities</span></span>
-<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a>p_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}</span>
-<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a>This function is also called <span class="in">`softmax`</span>, because it basically gives the largest probability for largest logit $z_k$ (for every sample)</span>
-<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>The probabilities are normalized</span>
-<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>\sum_{k=1}^{K} p_k = 1</span>
-<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Cross-entropy loss</span></span>
-<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a>for one sample</span>
-<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a>\mathcal{L}(\mathbf{y}, \mathbf{p}) = -\sum_{k=1}^{K} y_k \log(p_k)</span>
-<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>for all samples</span>
-<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a>L = \frac{1}{N} \sum_i \mathcal{L}(\mathbf{y}_i, \mathbf{p}_i)</span>
-<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: prediction_plot</span></span>
-<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
-<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
-<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> model(X)</span>
-<span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a>    y_prob <span class="op">=</span> z.softmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="co"># for easier interpretation</span></span>
-<span id="cb11-122"><a href="#cb11-122" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> z.argmax(dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># class predition = largest logit</span></span>
-<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a>    acc <span class="op">=</span> (y_pred <span class="op">==</span> y).<span class="bu">float</span>().mean().item()</span>
-<span id="cb11-124"><a href="#cb11-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-125"><a href="#cb11-125" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_true:     '</span>, y[:<span class="dv">3</span>])</span>
-<span id="cb11-126"><a href="#cb11-126" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'z (logits): '</span>, z[:<span class="dv">3</span>])</span>
-<span id="cb11-127"><a href="#cb11-127" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_prob:     '</span>, y_prob[:<span class="dv">3</span>])</span>
-<span id="cb11-128"><a href="#cb11-128" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'y_pred:     '</span>, y_pred[:<span class="dv">3</span>])</span>
-<span id="cb11-129"><a href="#cb11-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-130"><a href="#cb11-130" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n\n</span><span class="ss">Training accuracy: </span><span class="sc">{</span>acc<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb11-131"><a href="#cb11-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-132"><a href="#cb11-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-133"><a href="#cb11-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Confusion Matrix</span></span>
-<span id="cb11-136"><a href="#cb11-136" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-137"><a href="#cb11-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: confusion_matrix</span></span>
-<span id="cb11-138"><a href="#cb11-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| classes: preview-image</span></span>
-<span id="cb11-139"><a href="#cb11-139" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix, ConfusionMatrixDisplay, classification_report</span>
-<span id="cb11-140"><a href="#cb11-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-141"><a href="#cb11-141" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> confusion_matrix(y, y_pred.numpy())</span>
-<span id="cb11-142"><a href="#cb11-142" aria-hidden="true" tabindex="-1"></a>disp <span class="op">=</span> ConfusionMatrixDisplay(confusion_matrix<span class="op">=</span>cm,</span>
-<span id="cb11-143"><a href="#cb11-143" aria-hidden="true" tabindex="-1"></a>                              display_labels<span class="op">=</span>iris.target_names)</span>
-<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a>disp.plot(cmap<span class="op">=</span><span class="st">'Blues'</span>)</span>
-<span id="cb11-145"><a href="#cb11-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-146"><a href="#cb11-146" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-147"><a href="#cb11-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-148"><a href="#cb11-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-149"><a href="#cb11-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classification Report</span></span>
-<span id="cb11-152"><a href="#cb11-152" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-153"><a href="#cb11-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: classification_report</span></span>
-<span id="cb11-154"><a href="#cb11-154" aria-hidden="true" tabindex="-1"></a>report <span class="op">=</span> classification_report(y, y_pred.numpy(), target_names<span class="op">=</span>iris.target_names)</span>
-<span id="cb11-155"><a href="#cb11-155" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report)</span>
-<span id="cb11-156"><a href="#cb11-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb11-157"><a href="#cb11-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-158"><a href="#cb11-158" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Confusion Matrix &amp; Jargon (Wikipedia)</span><span class="co">](https://en.wikipedia.org/wiki/Confusion_matrix)</span></span>
-<span id="cb11-159"><a href="#cb11-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-160"><a href="#cb11-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-163"><a href="#cb11-163" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb11-164"><a href="#cb11-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: roc_curve</span></span>
-<span id="cb11-165"><a href="#cb11-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb11-166"><a href="#cb11-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb11-167"><a href="#cb11-167" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> label_binarize</span>
-<span id="cb11-168"><a href="#cb11-168" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> roc_curve, auc</span>
-<span id="cb11-169"><a href="#cb11-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-170"><a href="#cb11-170" aria-hidden="true" tabindex="-1"></a>class_names <span class="op">=</span> iris.target_names</span>
-<span id="cb11-171"><a href="#cb11-171" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="bu">len</span>(class_names)</span>
-<span id="cb11-172"><a href="#cb11-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-173"><a href="#cb11-173" aria-hidden="true" tabindex="-1"></a><span class="co"># Binarize ground truth for OvR</span></span>
-<span id="cb11-174"><a href="#cb11-174" aria-hidden="true" tabindex="-1"></a>y_bin <span class="op">=</span> label_binarize(y, classes<span class="op">=</span>np.arange(K))  <span class="co"># shape (N, K)</span></span>
-<span id="cb11-175"><a href="#cb11-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-176"><a href="#cb11-176" aria-hidden="true" tabindex="-1"></a>fpr, tpr, roc_auc <span class="op">=</span> {}, {}, {}</span>
-<span id="cb11-177"><a href="#cb11-177" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K):</span>
-<span id="cb11-178"><a href="#cb11-178" aria-hidden="true" tabindex="-1"></a>    fpr[k], tpr[k], _ <span class="op">=</span> roc_curve(y_bin[:, k], y_prob[:, k])</span>
-<span id="cb11-179"><a href="#cb11-179" aria-hidden="true" tabindex="-1"></a>    roc_auc[k] <span class="op">=</span> auc(fpr[k], tpr[k])</span>
-<span id="cb11-180"><a href="#cb11-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-181"><a href="#cb11-181" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb11-182"><a href="#cb11-182" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, name <span class="kw">in</span> <span class="bu">enumerate</span>(class_names):</span>
-<span id="cb11-183"><a href="#cb11-183" aria-hidden="true" tabindex="-1"></a>    plt.plot(fpr[k], tpr[k], label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (AUC=</span><span class="sc">{</span>roc_auc[k]<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
-<span id="cb11-184"><a href="#cb11-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-185"><a href="#cb11-185" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>], linestyle<span class="op">=</span><span class="st">":"</span>)</span>
-<span id="cb11-186"><a href="#cb11-186" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"False Positive Rate"</span>)</span>
-<span id="cb11-187"><a href="#cb11-187" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"True Positive Rate"</span>)</span>
-<span id="cb11-188"><a href="#cb11-188" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Multiclass ROC (one-vs-rest)"</span>)</span>
-<span id="cb11-189"><a href="#cb11-189" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
-<span id="cb11-190"><a href="#cb11-190" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb11-191"><a href="#cb11-191" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb11-192"><a href="#cb11-192" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="sourceCode" id="cb11" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1"></a><span class="co">---</span></span>
+<span id="cb11-2"><a href="#cb11-2"></a><span class="an">title:</span><span class="co"> Multinomial Regression</span></span>
+<span id="cb11-3"><a href="#cb11-3"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
+<span id="cb11-4"><a href="#cb11-4"></a><span class="an">draft:</span><span class="co"> false</span></span>
+<span id="cb11-5"><a href="#cb11-5"></a><span class="an">categories:</span></span>
+<span id="cb11-6"><a href="#cb11-6"></a><span class="co">  - multinomial regression</span></span>
+<span id="cb11-7"><a href="#cb11-7"></a><span class="co">  - iris</span></span>
+<span id="cb11-8"><a href="#cb11-8"></a><span class="an">image:</span><span class="co"> "images/neuron_multinomial.jpeg"</span></span>
+<span id="cb11-9"><a href="#cb11-9"></a><span class="an">description:</span><span class="co"> Handle multiple outputs</span></span>
+<span id="cb11-10"><a href="#cb11-10"></a><span class="co">---</span></span>
+<span id="cb11-11"><a href="#cb11-11"></a></span>
+<span id="cb11-12"><a href="#cb11-12"></a><span class="fu">## Generalization: more output variables</span></span>
+<span id="cb11-13"><a href="#cb11-13"></a><span class="al">![A `neuron layer` receiving multiple inputs - and calculating multiple outputs.](images/neuron_multinomial.jpeg)</span></span>
+<span id="cb11-14"><a href="#cb11-14"></a></span>
+<span id="cb11-17"><a href="#cb11-17"></a><span class="in">```{python}</span></span>
+<span id="cb11-18"><a href="#cb11-18"></a><span class="co">#| label: imports</span></span>
+<span id="cb11-19"><a href="#cb11-19"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb11-20"><a href="#cb11-20"></a><span class="im">from</span> sklearn <span class="im">import</span> datasets</span>
+<span id="cb11-21"><a href="#cb11-21"></a><span class="im">import</span> torch</span>
+<span id="cb11-22"><a href="#cb11-22"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb11-23"><a href="#cb11-23"></a><span class="in">```</span></span>
+<span id="cb11-24"><a href="#cb11-24"></a></span>
+<span id="cb11-25"><a href="#cb11-25"></a><span class="fu">## Get Iris data</span></span>
+<span id="cb11-28"><a href="#cb11-28"></a><span class="in">```{python}</span></span>
+<span id="cb11-29"><a href="#cb11-29"></a><span class="co">#| label: get_iris_data</span></span>
+<span id="cb11-30"><a href="#cb11-30"></a></span>
+<span id="cb11-31"><a href="#cb11-31"></a><span class="co"># get iris data from sklearn</span></span>
+<span id="cb11-32"><a href="#cb11-32"></a>iris <span class="op">=</span> datasets.load_iris() </span>
+<span id="cb11-33"><a href="#cb11-33"></a>X <span class="op">=</span> iris.data <span class="co"># all four columns  </span></span>
+<span id="cb11-34"><a href="#cb11-34"></a>y <span class="op">=</span> iris.target  <span class="co"># forth column</span></span>
+<span id="cb11-35"><a href="#cb11-35"></a></span>
+<span id="cb11-36"><a href="#cb11-36"></a><span class="co"># convert to tensors</span></span>
+<span id="cb11-37"><a href="#cb11-37"></a>X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb11-38"><a href="#cb11-38"></a>y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.<span class="bu">long</span>)</span>
+<span id="cb11-39"><a href="#cb11-39"></a><span class="bu">print</span>(<span class="ss">f"X.shape = </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, y.shape = </span><span class="sc">{</span>y<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-40"><a href="#cb11-40"></a><span class="in">```</span></span>
+<span id="cb11-41"><a href="#cb11-41"></a></span>
+<span id="cb11-42"><a href="#cb11-42"></a><span class="fu">## Model Training</span></span>
+<span id="cb11-43"><a href="#cb11-43"></a></span>
+<span id="cb11-44"><a href="#cb11-44"></a>... requires **minimal changes** to pytorch code</span>
+<span id="cb11-47"><a href="#cb11-47"></a><span class="in">```{python}</span></span>
+<span id="cb11-48"><a href="#cb11-48"></a><span class="co">#| label: multivariate_model</span></span>
+<span id="cb11-49"><a href="#cb11-49"></a></span>
+<span id="cb11-50"><a href="#cb11-50"></a>n_epochs <span class="op">=</span> <span class="dv">10000</span></span>
+<span id="cb11-51"><a href="#cb11-51"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">3</span>)  <span class="co"># change: n_in = 4 (features), n_out = 3 (classes)</span></span>
+<span id="cb11-52"><a href="#cb11-52"></a>loss_func <span class="op">=</span> nn.CrossEntropyLoss()  <span class="co"># Cross-Entropy</span></span>
+<span id="cb11-53"><a href="#cb11-53"></a></span>
+<span id="cb11-54"><a href="#cb11-54"></a><span class="co"># all below as before</span></span>
+<span id="cb11-55"><a href="#cb11-55"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters()) </span>
+<span id="cb11-56"><a href="#cb11-56"></a></span>
+<span id="cb11-57"><a href="#cb11-57"></a>model.train()</span>
+<span id="cb11-58"><a href="#cb11-58"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
+<span id="cb11-59"><a href="#cb11-59"></a>    <span class="co"># model predictions are interpreted as z = logits</span></span>
+<span id="cb11-60"><a href="#cb11-60"></a>    z <span class="op">=</span> model(X)  </span>
+<span id="cb11-61"><a href="#cb11-61"></a>    loss <span class="op">=</span> loss_func(z, y)</span>
+<span id="cb11-62"><a href="#cb11-62"></a>    optimizer.zero_grad()</span>
+<span id="cb11-63"><a href="#cb11-63"></a>    loss.backward()</span>
+<span id="cb11-64"><a href="#cb11-64"></a>    optimizer.step()</span>
+<span id="cb11-65"><a href="#cb11-65"></a></span>
+<span id="cb11-66"><a href="#cb11-66"></a><span class="bu">print</span>(<span class="st">"Fitted parameters:"</span>)</span>
+<span id="cb11-67"><a href="#cb11-67"></a><span class="bu">print</span>(<span class="st">"Intercept (bias):"</span>, model.bias.detach().numpy())</span>
+<span id="cb11-68"><a href="#cb11-68"></a></span>
+<span id="cb11-69"><a href="#cb11-69"></a><span class="co">## Notice more weights</span></span>
+<span id="cb11-70"><a href="#cb11-70"></a><span class="bu">print</span>(<span class="st">"Coefficients (weights):"</span>, model.weight.detach().numpy())</span>
+<span id="cb11-71"><a href="#cb11-71"></a><span class="bu">print</span>(<span class="st">'Loss: '</span>, loss)    </span>
+<span id="cb11-72"><a href="#cb11-72"></a><span class="in">```</span></span>
+<span id="cb11-73"><a href="#cb11-73"></a></span>
+<span id="cb11-74"><a href="#cb11-74"></a></span>
+<span id="cb11-75"><a href="#cb11-75"></a><span class="fu">## Predict and Plot</span></span>
+<span id="cb11-76"><a href="#cb11-76"></a></span>
+<span id="cb11-77"><a href="#cb11-77"></a>Now the model predictions $z$ (logits) can be interpreted as</span>
+<span id="cb11-78"><a href="#cb11-78"></a>probabilities, and the class with the maximal probability will be the class prediction.</span>
+<span id="cb11-79"><a href="#cb11-79"></a></span>
+<span id="cb11-80"><a href="#cb11-80"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb11-81"><a href="#cb11-81"></a><span class="fu">### Converting logits to probabilities</span></span>
+<span id="cb11-82"><a href="#cb11-82"></a></span>
+<span id="cb11-83"><a href="#cb11-83"></a>$$</span>
+<span id="cb11-84"><a href="#cb11-84"></a>p_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}</span>
+<span id="cb11-85"><a href="#cb11-85"></a>$$</span>
+<span id="cb11-86"><a href="#cb11-86"></a></span>
+<span id="cb11-87"><a href="#cb11-87"></a>This function is also called <span class="in">`softmax`</span>, because it basically gives the largest probability for largest logit $z_k$ (for every sample)</span>
+<span id="cb11-88"><a href="#cb11-88"></a></span>
+<span id="cb11-89"><a href="#cb11-89"></a>The probabilities are normalized</span>
+<span id="cb11-90"><a href="#cb11-90"></a>$$</span>
+<span id="cb11-91"><a href="#cb11-91"></a>\sum_{k=1}^{K} p_k = 1</span>
+<span id="cb11-92"><a href="#cb11-92"></a>$$</span>
+<span id="cb11-93"><a href="#cb11-93"></a>:::</span>
+<span id="cb11-94"><a href="#cb11-94"></a></span>
+<span id="cb11-95"><a href="#cb11-95"></a></span>
+<span id="cb11-96"><a href="#cb11-96"></a>::: {.callout-note}</span>
+<span id="cb11-97"><a href="#cb11-97"></a><span class="fu">### Cross-entropy loss</span></span>
+<span id="cb11-98"><a href="#cb11-98"></a></span>
+<span id="cb11-99"><a href="#cb11-99"></a>for one sample</span>
+<span id="cb11-100"><a href="#cb11-100"></a>$$</span>
+<span id="cb11-101"><a href="#cb11-101"></a>\mathcal{L}(\mathbf{y}, \mathbf{p}) = -\sum_{k=1}^{K} y_k \log(p_k)</span>
+<span id="cb11-102"><a href="#cb11-102"></a>$$</span>
+<span id="cb11-103"><a href="#cb11-103"></a></span>
+<span id="cb11-104"><a href="#cb11-104"></a>for all samples</span>
+<span id="cb11-105"><a href="#cb11-105"></a></span>
+<span id="cb11-106"><a href="#cb11-106"></a>$$</span>
+<span id="cb11-107"><a href="#cb11-107"></a>L = \frac{1}{N} \sum_i \mathcal{L}(\mathbf{y}_i, \mathbf{p}_i)</span>
+<span id="cb11-108"><a href="#cb11-108"></a>$$</span>
+<span id="cb11-109"><a href="#cb11-109"></a>:::</span>
+<span id="cb11-110"><a href="#cb11-110"></a></span>
+<span id="cb11-111"><a href="#cb11-111"></a></span>
+<span id="cb11-114"><a href="#cb11-114"></a><span class="in">```{python}</span></span>
+<span id="cb11-115"><a href="#cb11-115"></a><span class="co">#| label: prediction_plot</span></span>
+<span id="cb11-116"><a href="#cb11-116"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-117"><a href="#cb11-117"></a></span>
+<span id="cb11-118"><a href="#cb11-118"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb11-119"><a href="#cb11-119"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb11-120"><a href="#cb11-120"></a>    z <span class="op">=</span> model(X)</span>
+<span id="cb11-121"><a href="#cb11-121"></a>    y_prob <span class="op">=</span> z.softmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="co"># for easier interpretation</span></span>
+<span id="cb11-122"><a href="#cb11-122"></a>    y_pred <span class="op">=</span> z.argmax(dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># class predition = largest logit</span></span>
+<span id="cb11-123"><a href="#cb11-123"></a>    acc <span class="op">=</span> (y_pred <span class="op">==</span> y).<span class="bu">float</span>().mean().item()</span>
+<span id="cb11-124"><a href="#cb11-124"></a></span>
+<span id="cb11-125"><a href="#cb11-125"></a><span class="bu">print</span>(<span class="st">'y_true:     '</span>, y[:<span class="dv">3</span>])</span>
+<span id="cb11-126"><a href="#cb11-126"></a><span class="bu">print</span>(<span class="st">'z (logits): '</span>, z[:<span class="dv">3</span>])</span>
+<span id="cb11-127"><a href="#cb11-127"></a><span class="bu">print</span>(<span class="st">'y_prob:     '</span>, y_prob[:<span class="dv">3</span>])</span>
+<span id="cb11-128"><a href="#cb11-128"></a><span class="bu">print</span>(<span class="st">'y_pred:     '</span>, y_pred[:<span class="dv">3</span>])</span>
+<span id="cb11-129"><a href="#cb11-129"></a></span>
+<span id="cb11-130"><a href="#cb11-130"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n\n</span><span class="ss">Training accuracy: </span><span class="sc">{</span>acc<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-131"><a href="#cb11-131"></a><span class="in">```</span></span>
+<span id="cb11-132"><a href="#cb11-132"></a></span>
+<span id="cb11-133"><a href="#cb11-133"></a><span class="fu">## Confusion Matrix</span></span>
+<span id="cb11-136"><a href="#cb11-136"></a><span class="in">```{python}</span></span>
+<span id="cb11-137"><a href="#cb11-137"></a><span class="co">#| label: confusion_matrix</span></span>
+<span id="cb11-138"><a href="#cb11-138"></a><span class="co">#| classes: preview-image</span></span>
+<span id="cb11-139"><a href="#cb11-139"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix, ConfusionMatrixDisplay, classification_report</span>
+<span id="cb11-140"><a href="#cb11-140"></a></span>
+<span id="cb11-141"><a href="#cb11-141"></a>cm <span class="op">=</span> confusion_matrix(y, y_pred.numpy())</span>
+<span id="cb11-142"><a href="#cb11-142"></a>disp <span class="op">=</span> ConfusionMatrixDisplay(confusion_matrix<span class="op">=</span>cm,</span>
+<span id="cb11-143"><a href="#cb11-143"></a>                              display_labels<span class="op">=</span>iris.target_names)</span>
+<span id="cb11-144"><a href="#cb11-144"></a>disp.plot(cmap<span class="op">=</span><span class="st">'Blues'</span>)</span>
+<span id="cb11-145"><a href="#cb11-145"></a></span>
+<span id="cb11-146"><a href="#cb11-146"></a><span class="in">```</span></span>
+<span id="cb11-147"><a href="#cb11-147"></a></span>
+<span id="cb11-148"><a href="#cb11-148"></a></span>
+<span id="cb11-149"><a href="#cb11-149"></a><span class="fu">## Classification Report</span></span>
+<span id="cb11-152"><a href="#cb11-152"></a><span class="in">```{python}</span></span>
+<span id="cb11-153"><a href="#cb11-153"></a><span class="co">#| label: classification_report</span></span>
+<span id="cb11-154"><a href="#cb11-154"></a>report <span class="op">=</span> classification_report(y, y_pred.numpy(), target_names<span class="op">=</span>iris.target_names)</span>
+<span id="cb11-155"><a href="#cb11-155"></a><span class="bu">print</span>(report)</span>
+<span id="cb11-156"><a href="#cb11-156"></a><span class="in">```</span></span>
+<span id="cb11-157"><a href="#cb11-157"></a></span>
+<span id="cb11-158"><a href="#cb11-158"></a><span class="co">[</span><span class="ot">Confusion Matrix &amp; Jargon (Wikipedia)</span><span class="co">](https://en.wikipedia.org/wiki/Confusion_matrix)</span></span>
+<span id="cb11-159"><a href="#cb11-159"></a></span>
+<span id="cb11-160"><a href="#cb11-160"></a></span>
+<span id="cb11-163"><a href="#cb11-163"></a><span class="in">```{python}</span></span>
+<span id="cb11-164"><a href="#cb11-164"></a><span class="co">#| label: roc_curve</span></span>
+<span id="cb11-165"><a href="#cb11-165"></a><span class="co">#| eval: false</span></span>
+<span id="cb11-166"><a href="#cb11-166"></a><span class="co">#| echo: false</span></span>
+<span id="cb11-167"><a href="#cb11-167"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> label_binarize</span>
+<span id="cb11-168"><a href="#cb11-168"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> roc_curve, auc</span>
+<span id="cb11-169"><a href="#cb11-169"></a></span>
+<span id="cb11-170"><a href="#cb11-170"></a>class_names <span class="op">=</span> iris.target_names</span>
+<span id="cb11-171"><a href="#cb11-171"></a>K <span class="op">=</span> <span class="bu">len</span>(class_names)</span>
+<span id="cb11-172"><a href="#cb11-172"></a></span>
+<span id="cb11-173"><a href="#cb11-173"></a><span class="co"># Binarize ground truth for OvR</span></span>
+<span id="cb11-174"><a href="#cb11-174"></a>y_bin <span class="op">=</span> label_binarize(y, classes<span class="op">=</span>np.arange(K))  <span class="co"># shape (N, K)</span></span>
+<span id="cb11-175"><a href="#cb11-175"></a></span>
+<span id="cb11-176"><a href="#cb11-176"></a>fpr, tpr, roc_auc <span class="op">=</span> {}, {}, {}</span>
+<span id="cb11-177"><a href="#cb11-177"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K):</span>
+<span id="cb11-178"><a href="#cb11-178"></a>    fpr[k], tpr[k], _ <span class="op">=</span> roc_curve(y_bin[:, k], y_prob[:, k])</span>
+<span id="cb11-179"><a href="#cb11-179"></a>    roc_auc[k] <span class="op">=</span> auc(fpr[k], tpr[k])</span>
+<span id="cb11-180"><a href="#cb11-180"></a></span>
+<span id="cb11-181"><a href="#cb11-181"></a>plt.figure()</span>
+<span id="cb11-182"><a href="#cb11-182"></a><span class="cf">for</span> k, name <span class="kw">in</span> <span class="bu">enumerate</span>(class_names):</span>
+<span id="cb11-183"><a href="#cb11-183"></a>    plt.plot(fpr[k], tpr[k], label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (AUC=</span><span class="sc">{</span>roc_auc[k]<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb11-184"><a href="#cb11-184"></a></span>
+<span id="cb11-185"><a href="#cb11-185"></a>plt.plot([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>], linestyle<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb11-186"><a href="#cb11-186"></a>plt.xlabel(<span class="st">"False Positive Rate"</span>)</span>
+<span id="cb11-187"><a href="#cb11-187"></a>plt.ylabel(<span class="st">"True Positive Rate"</span>)</span>
+<span id="cb11-188"><a href="#cb11-188"></a>plt.title(<span class="st">"Multiclass ROC (one-vs-rest)"</span>)</span>
+<span id="cb11-189"><a href="#cb11-189"></a>plt.legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb11-190"><a href="#cb11-190"></a>plt.tight_layout()</span>
+<span id="cb11-191"><a href="#cb11-191"></a>plt.show()</span>
+<span id="cb11-192"><a href="#cb11-192"></a><span class="in">```</span></span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

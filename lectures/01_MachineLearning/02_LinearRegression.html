@@ -469,10 +469,10 @@ window.Quarto = {
 <div id="data" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])     <span class="co"># Data</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>])     <span class="co"># Answer</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3"></a>x <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])     <span class="co"># Data</span></span>
+<span id="cb1-4"><a href="#cb1-4"></a>y <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>])     <span class="co"># Answer</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div style="margin-top: 20em;">
@@ -527,9 +527,9 @@ L(\theta) = \sum_i (y_i - f(x_i;\theta))^2  \to \mbox{minimize!}\\
 <div id="new_data" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="op">-</span><span class="dv">40</span>])</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="op">+</span> <span class="fl">2.0</span><span class="op">*</span>x_new</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'predictions: '</span>, x_new, <span class="st">"-&gt;"</span>, y_new)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a>x_new <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="op">-</span><span class="dv">40</span>])</span>
+<span id="cb2-2"><a href="#cb2-2"></a>y_new <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="op">+</span> <span class="fl">2.0</span><span class="op">*</span>x_new</span>
+<span id="cb2-3"><a href="#cb2-3"></a><span class="bu">print</span>(<span class="st">'predictions: '</span>, x_new, <span class="st">"-&gt;"</span>, y_new)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>predictions:  [ 10 -40] -&gt; [ 19. -81.]</code></pre>
@@ -561,24 +561,24 @@ Modeling Steps
 <div id="sklearn" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lm <span class="op">=</span> linear_model.LinearRegression()  <span class="co"># define model</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>xr <span class="op">=</span> x.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>)                  <span class="co"># define data (+restructuring for specific tool) </span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>lm.fit(xr, y)             </span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># report fit</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters       '</span>, lm.intercept_, lm.coef_)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> lm.predict(xr)                   <span class="co"># prediction</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)        <span class="co"># evaluate fit. other scores: R2=lm.score(xr, y)</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error:     '</span>, MSE)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># predict y for some new x</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> lm.predict(x_new.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
+<span id="cb4-2"><a href="#cb4-2"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
+<span id="cb4-3"><a href="#cb4-3"></a></span>
+<span id="cb4-4"><a href="#cb4-4"></a>lm <span class="op">=</span> linear_model.LinearRegression()  <span class="co"># define model</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>xr <span class="op">=</span> x.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>)                  <span class="co"># define data (+restructuring for specific tool) </span></span>
+<span id="cb4-6"><a href="#cb4-6"></a></span>
+<span id="cb4-7"><a href="#cb4-7"></a>lm.fit(xr, y)             </span>
+<span id="cb4-8"><a href="#cb4-8"></a></span>
+<span id="cb4-9"><a href="#cb4-9"></a><span class="co"># report fit</span></span>
+<span id="cb4-10"><a href="#cb4-10"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters       '</span>, lm.intercept_, lm.coef_)</span>
+<span id="cb4-11"><a href="#cb4-11"></a></span>
+<span id="cb4-12"><a href="#cb4-12"></a>yp <span class="op">=</span> lm.predict(xr)                   <span class="co"># prediction</span></span>
+<span id="cb4-13"><a href="#cb4-13"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)        <span class="co"># evaluate fit. other scores: R2=lm.score(xr, y)</span></span>
+<span id="cb4-14"><a href="#cb4-14"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error:     '</span>, MSE)</span>
+<span id="cb4-15"><a href="#cb4-15"></a></span>
+<span id="cb4-16"><a href="#cb4-16"></a><span class="co"># predict y for some new x</span></span>
+<span id="cb4-17"><a href="#cb4-17"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb4-18"><a href="#cb4-18"></a>y_new <span class="op">=</span> lm.predict(x_new.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Fitted Parameters        -1.0 [2.]
@@ -588,16 +588,16 @@ Mean Squared Error:      0.0</code></pre>
 <div id="cell-sklearn_pred_plot" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>MSE<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>plt.plot(x_new, y_new, label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y"</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>MSE<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb6-2"><a href="#cb6-2"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb6-3"><a href="#cb6-3"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4"></a>plt.plot(x_new, y_new, label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6"></a>plt.ylabel(<span class="st">"y"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7"></a>plt.title(title_str)</span>
+<span id="cb6-8"><a href="#cb6-8"></a>plt.legend()</span>
+<span id="cb6-9"><a href="#cb6-9"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb6-10"><a href="#cb6-10"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -625,36 +625,36 @@ Mean Squared Error:      0.0</code></pre>
 <div id="pytorch" class="cell" data-execution_count="6">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'torch version:'</span>, torch.__version__)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensor, type and reshape to column vector</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>x_t <span class="op">=</span> torch.as_tensor(x, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>y_t <span class="op">=</span> torch.as_tensor(y, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> torch.nn.Linear(<span class="dv">1</span>,<span class="dv">1</span>) <span class="co"># define black box model (1 input and 1 output)</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> torch.nn.MSELoss()</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># training loop</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>losses <span class="op">=</span> []</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> model(x_t)             <span class="co"># model prediction</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(y_pred, y_t)   <span class="co"># model loss</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()           <span class="co"># initalizations</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    loss.backward()                 <span class="co"># calculate new parameters</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    optimizer.step()                <span class="co"># update parameters</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    losses.append(loss.item())      <span class="co"># track loss history</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># finished training. inspect model </span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Mean Squared Error (loss) = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.5f}</span><span class="ss">'</span>)</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Trained Parameters'</span>)</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'PyTorch: intercept =  </span><span class="sc">{</span>model<span class="sc">.</span>bias<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>model<span class="sc">.</span>weight<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'sklearn: intercept =  </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="im">import</span> torch</span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="bu">print</span>(<span class="st">'torch version:'</span>, torch.__version__)</span>
+<span id="cb7-4"><a href="#cb7-4"></a></span>
+<span id="cb7-5"><a href="#cb7-5"></a><span class="co"># convert to tensor, type and reshape to column vector</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a>x_t <span class="op">=</span> torch.as_tensor(x, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb7-7"><a href="#cb7-7"></a>y_t <span class="op">=</span> torch.as_tensor(y, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb7-8"><a href="#cb7-8"></a></span>
+<span id="cb7-9"><a href="#cb7-9"></a>model <span class="op">=</span> torch.nn.Linear(<span class="dv">1</span>,<span class="dv">1</span>) <span class="co"># define black box model (1 input and 1 output)</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>loss_func <span class="op">=</span> torch.nn.MSELoss()</span>
+<span id="cb7-11"><a href="#cb7-11"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
+<span id="cb7-12"><a href="#cb7-12"></a></span>
+<span id="cb7-13"><a href="#cb7-13"></a><span class="co"># training loop</span></span>
+<span id="cb7-14"><a href="#cb7-14"></a>losses <span class="op">=</span> []</span>
+<span id="cb7-15"><a href="#cb7-15"></a>model.train()</span>
+<span id="cb7-16"><a href="#cb7-16"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
+<span id="cb7-17"><a href="#cb7-17"></a>    y_pred <span class="op">=</span> model(x_t)             <span class="co"># model prediction</span></span>
+<span id="cb7-18"><a href="#cb7-18"></a>    loss <span class="op">=</span> loss_func(y_pred, y_t)   <span class="co"># model loss</span></span>
+<span id="cb7-19"><a href="#cb7-19"></a></span>
+<span id="cb7-20"><a href="#cb7-20"></a>    optimizer.zero_grad()           <span class="co"># initalizations</span></span>
+<span id="cb7-21"><a href="#cb7-21"></a>    loss.backward()                 <span class="co"># calculate new parameters</span></span>
+<span id="cb7-22"><a href="#cb7-22"></a>    optimizer.step()                <span class="co"># update parameters</span></span>
+<span id="cb7-23"><a href="#cb7-23"></a></span>
+<span id="cb7-24"><a href="#cb7-24"></a>    losses.append(loss.item())      <span class="co"># track loss history</span></span>
+<span id="cb7-25"><a href="#cb7-25"></a></span>
+<span id="cb7-26"><a href="#cb7-26"></a><span class="co"># finished training. inspect model </span></span>
+<span id="cb7-27"><a href="#cb7-27"></a><span class="bu">print</span>(<span class="ss">f'Mean Squared Error (loss) = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.5f}</span><span class="ss">'</span>)</span>
+<span id="cb7-28"><a href="#cb7-28"></a><span class="bu">print</span>(<span class="st">'Trained Parameters'</span>)</span>
+<span id="cb7-29"><a href="#cb7-29"></a><span class="bu">print</span>(<span class="ss">f'PyTorch: intercept =  </span><span class="sc">{</span>model<span class="sc">.</span>bias<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>model<span class="sc">.</span>weight<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb7-30"><a href="#cb7-30"></a><span class="bu">print</span>(<span class="ss">f'sklearn: intercept =  </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>torch version: 2.7.1
@@ -692,12 +692,12 @@ Don’t Panic !!!
 <div id="cell-monitor_loss" class="cell" data-execution_count="7">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plt.plot(losses)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'loss'</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'epoch'</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Loss history'</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a>plt.figure()</span>
+<span id="cb9-2"><a href="#cb9-2"></a>plt.plot(losses)</span>
+<span id="cb9-3"><a href="#cb9-3"></a>plt.ylabel(<span class="st">'loss'</span>)</span>
+<span id="cb9-4"><a href="#cb9-4"></a>plt.xlabel(<span class="st">'epoch'</span>)</span>
+<span id="cb9-5"><a href="#cb9-5"></a>plt.title(<span class="st">'Loss history'</span>)</span>
+<span id="cb9-6"><a href="#cb9-6"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -730,29 +730,29 @@ Note
 <div id="predictions_with_pytorch" class="cell" data-execution_count="8">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define some new input data  x_new</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>x_t <span class="op">=</span> torch.as_tensor(x_new, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># blackbox predcition</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> model(x_t) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># define some new input data  x_new</span></span>
+<span id="cb10-2"><a href="#cb10-2"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb10-3"><a href="#cb10-3"></a>x_t <span class="op">=</span> torch.as_tensor(x_new, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb10-4"><a href="#cb10-4"></a></span>
+<span id="cb10-5"><a href="#cb10-5"></a><span class="co"># blackbox predcition</span></span>
+<span id="cb10-6"><a href="#cb10-6"></a>y_new <span class="op">=</span> model(x_t) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div id="cell-pytorch_pred_plot" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>intercept <span class="op">=</span> model.bias.item()</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>slope <span class="op">=</span> model.weight.item()</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>intercept<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>slope<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>plt.plot(x_new, y_new.detach(), label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y"</span>)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1"></a>intercept <span class="op">=</span> model.bias.item()</span>
+<span id="cb11-2"><a href="#cb11-2"></a>slope <span class="op">=</span> model.weight.item()</span>
+<span id="cb11-3"><a href="#cb11-3"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>intercept<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>slope<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb11-4"><a href="#cb11-4"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb11-5"><a href="#cb11-5"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6"></a>plt.plot(x_new, y_new.detach(), label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8"></a>plt.ylabel(<span class="st">"y"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9"></a>plt.title(title_str)</span>
+<span id="cb11-10"><a href="#cb11-10"></a>plt.legend()</span>
+<span id="cb11-11"><a href="#cb11-11"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb11-12"><a href="#cb11-12"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1252,341 +1252,341 @@ Note
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> What is Machine Learning ?</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="an">eval:</span><span class="co"> true</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="an">descriptions:</span><span class="co"> learning models from data</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> images/Sherlock.png</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#image: https://github.com/thomasmanke/ABS/raw/main/figures/Sherlock.png</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">  - sklearn</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">  - pytorch</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">  - machine learning</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - loss function</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co">  - epochs</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co">  - training loop</span></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Can machines learn?</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="an">draft:</span><span class="co"> false</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## How do we recognize ("label") images? </span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="al">![“The principal difficulty ... lay in the fact of there being too much evidence. What was vital was overlaid and hidden by what was irrelevant. Of all the facts which were presented to us we had to pick just those which we deemed to be essential, and then piece them together in their order, so as to reconstruct this very remarkable chain of events."  Sherlock Holmes (The Naval treaty, 1893)](https://github.com/thomasmanke/ABS/raw/main/figures/Sherlock.png)</span></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>::: {.large-text}</span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>Can we write a program to do the same?</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## A paradigm shift</span></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Classical Programming: Rules (f) +  Data (X) --&gt; Answers (Y)   </span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Machine Learning: Answers (Y) + Data (X) --&gt; Rules (f)</span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>**Quiz (5 min):**  A simpler challenge: Find the rule $y = f(x)$ for x and y below</span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: data</span></span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])     <span class="co"># Data</span></span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>])     <span class="co"># Answer</span></span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"margin-top: 20em;"</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: simple_plot</span></span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>plt.plot(x,y,<span class="st">'o'</span>)</span>
-<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Visualizations often help'</span>)</span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a>*Notice*: a more realistic scenario would allow for errors: $y = f(x) + \epsilon$</span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Math Way (Gauss: 1809)</span></span>
-<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model Definition</span></span>
-<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a>\begin{align}</span>
-<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a>\mbox{Linear model:} ~~~&amp; y=f(x_i; a,b) = a  + b x_i <span class="sc">\\</span> <span class="sc">\\</span></span>
-<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a>\mbox{2 Paramters:} ~~~&amp; \theta = (a,b) ~~~~\mbox{same for all  } x_i</span>
-<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a>\end{align}</span>
-<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a><span class="fu">### A goal</span></span>
-<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a>\begin{align}</span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a>L(\theta) = \sum_i (y_i - f(x_i;\theta))^2  \to \mbox{minimize!}<span class="sc">\\</span></span>
-<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a>\underset{\theta}{\mbox{argmin}} ~L(\theta) \longrightarrow \hat{\theta}</span>
-<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a>\end{align}</span>
-<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-93"><a href="#cb12-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>linear regression = ordinary least squares (OLS)</span>
-<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>synonymous terms: goal = **loss function** = cost function = objective function =  ... </span>
-<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>solving the goal = fitting = training = learning = parameter estimation = (linear) regression</span>
-<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>for linear models: **fast and analytical** solution !!</span>
-<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a><span class="fu">### Optimal Paramters</span></span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a> \hat{\theta} = (a,b) = (-1,2)</span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a><span class="fu">### Predictions</span></span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a>run best model for new values, e.g. $x= (10, -40, \ldots)$</span>
-<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: new_data</span></span>
-<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="op">-</span><span class="dv">40</span>])</span>
-<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="op">+</span> <span class="fl">2.0</span><span class="op">*</span>x_new</span>
-<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'predictions: '</span>, x_new, <span class="st">"-&gt;"</span>, y_new)</span>
-<span id="cb12-115"><a href="#cb12-115" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-116"><a href="#cb12-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-117"><a href="#cb12-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-118"><a href="#cb12-118" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
-<span id="cb12-119"><a href="#cb12-119" aria-hidden="true" tabindex="-1"></a><span class="fu">### Modeling Steps</span></span>
-<span id="cb12-120"><a href="#cb12-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-121"><a href="#cb12-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>define the data</span>
-<span id="cb12-122"><a href="#cb12-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>define the model</span>
-<span id="cb12-123"><a href="#cb12-123" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>fit parameters</span>
-<span id="cb12-124"><a href="#cb12-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>evaluate model</span>
-<span id="cb12-125"><a href="#cb12-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>use model (predict)</span>
-<span id="cb12-126"><a href="#cb12-126" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-127"><a href="#cb12-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-128"><a href="#cb12-128" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Python way (sklearn: 2013)</span></span>
-<span id="cb12-129"><a href="#cb12-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-130"><a href="#cb12-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-133"><a href="#cb12-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-134"><a href="#cb12-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sklearn</span></span>
-<span id="cb12-135"><a href="#cb12-135" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
-<span id="cb12-136"><a href="#cb12-136" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
-<span id="cb12-137"><a href="#cb12-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-138"><a href="#cb12-138" aria-hidden="true" tabindex="-1"></a>lm <span class="op">=</span> linear_model.LinearRegression()  <span class="co"># define model</span></span>
-<span id="cb12-139"><a href="#cb12-139" aria-hidden="true" tabindex="-1"></a>xr <span class="op">=</span> x.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>)                  <span class="co"># define data (+restructuring for specific tool) </span></span>
-<span id="cb12-140"><a href="#cb12-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-141"><a href="#cb12-141" aria-hidden="true" tabindex="-1"></a>lm.fit(xr, y)             </span>
-<span id="cb12-142"><a href="#cb12-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-143"><a href="#cb12-143" aria-hidden="true" tabindex="-1"></a><span class="co"># report fit</span></span>
-<span id="cb12-144"><a href="#cb12-144" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters       '</span>, lm.intercept_, lm.coef_)</span>
-<span id="cb12-145"><a href="#cb12-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-146"><a href="#cb12-146" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> lm.predict(xr)                   <span class="co"># prediction</span></span>
-<span id="cb12-147"><a href="#cb12-147" aria-hidden="true" tabindex="-1"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)        <span class="co"># evaluate fit. other scores: R2=lm.score(xr, y)</span></span>
-<span id="cb12-148"><a href="#cb12-148" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error:     '</span>, MSE)</span>
-<span id="cb12-149"><a href="#cb12-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-150"><a href="#cb12-150" aria-hidden="true" tabindex="-1"></a><span class="co"># predict y for some new x</span></span>
-<span id="cb12-151"><a href="#cb12-151" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb12-152"><a href="#cb12-152" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> lm.predict(x_new.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb12-153"><a href="#cb12-153" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-154"><a href="#cb12-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-157"><a href="#cb12-157" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-158"><a href="#cb12-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sklearn_pred_plot</span></span>
-<span id="cb12-159"><a href="#cb12-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb12-160"><a href="#cb12-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-161"><a href="#cb12-161" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>MSE<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb12-162"><a href="#cb12-162" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb12-163"><a href="#cb12-163" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
-<span id="cb12-164"><a href="#cb12-164" aria-hidden="true" tabindex="-1"></a>plt.plot(x_new, y_new, label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
-<span id="cb12-165"><a href="#cb12-165" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
-<span id="cb12-166"><a href="#cb12-166" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y"</span>)</span>
-<span id="cb12-167"><a href="#cb12-167" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb12-168"><a href="#cb12-168" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb12-169"><a href="#cb12-169" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb12-170"><a href="#cb12-170" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb12-171"><a href="#cb12-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-172"><a href="#cb12-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-173"><a href="#cb12-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-174"><a href="#cb12-174" aria-hidden="true" tabindex="-1"></a><span class="fu">## The PyTorch Way (2025)</span></span>
-<span id="cb12-175"><a href="#cb12-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-176"><a href="#cb12-176" aria-hidden="true" tabindex="-1"></a>Learn parameters by iterative improvements</span>
-<span id="cb12-177"><a href="#cb12-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-178"><a href="#cb12-178" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-179"><a href="#cb12-179" aria-hidden="true" tabindex="-1"></a>\begin{array}{ll}</span>
-<span id="cb12-180"><a href="#cb12-180" aria-hidden="true" tabindex="-1"></a>\textbf{Input:} &amp; <span class="sc">\{</span>(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)<span class="sc">\}</span> <span class="sc">\\</span></span>
-<span id="cb12-181"><a href="#cb12-181" aria-hidden="true" tabindex="-1"></a>\textbf{Initialize:} &amp; \theta \text{ randomly} <span class="sc">\\</span></span>
-<span id="cb12-182"><a href="#cb12-182" aria-hidden="true" tabindex="-1"></a>\textbf{Repeat:} &amp; <span class="sc">\\</span></span>
-<span id="cb12-183"><a href="#cb12-183" aria-hidden="true" tabindex="-1"></a>&amp; y_{\mathrm{pred}} \gets f(x; \theta) <span class="sc">\\</span></span>
-<span id="cb12-184"><a href="#cb12-184" aria-hidden="true" tabindex="-1"></a>&amp; L \gets L(y_{\mathrm{pred}}, y) <span class="sc">\\</span></span>
-<span id="cb12-185"><a href="#cb12-185" aria-hidden="true" tabindex="-1"></a>&amp; \theta \gets \text{update}(\theta, L) <span class="sc">\\</span></span>
-<span id="cb12-186"><a href="#cb12-186" aria-hidden="true" tabindex="-1"></a>\textbf{Until:} &amp; \text{stopping criterion is met}</span>
-<span id="cb12-187"><a href="#cb12-187" aria-hidden="true" tabindex="-1"></a>\end{array}</span>
-<span id="cb12-188"><a href="#cb12-188" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-189"><a href="#cb12-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-190"><a href="#cb12-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-191"><a href="#cb12-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-194"><a href="#cb12-194" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-195"><a href="#cb12-195" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pytorch</span></span>
-<span id="cb12-196"><a href="#cb12-196" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-197"><a href="#cb12-197" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb12-198"><a href="#cb12-198" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'torch version:'</span>, torch.__version__)</span>
-<span id="cb12-199"><a href="#cb12-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-200"><a href="#cb12-200" aria-hidden="true" tabindex="-1"></a><span class="co"># convert to tensor, type and reshape to column vector</span></span>
-<span id="cb12-201"><a href="#cb12-201" aria-hidden="true" tabindex="-1"></a>x_t <span class="op">=</span> torch.as_tensor(x, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb12-202"><a href="#cb12-202" aria-hidden="true" tabindex="-1"></a>y_t <span class="op">=</span> torch.as_tensor(y, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb12-203"><a href="#cb12-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-204"><a href="#cb12-204" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> torch.nn.Linear(<span class="dv">1</span>,<span class="dv">1</span>) <span class="co"># define black box model (1 input and 1 output)</span></span>
-<span id="cb12-205"><a href="#cb12-205" aria-hidden="true" tabindex="-1"></a>loss_func <span class="op">=</span> torch.nn.MSELoss()</span>
-<span id="cb12-206"><a href="#cb12-206" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
-<span id="cb12-207"><a href="#cb12-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-208"><a href="#cb12-208" aria-hidden="true" tabindex="-1"></a><span class="co"># training loop</span></span>
-<span id="cb12-209"><a href="#cb12-209" aria-hidden="true" tabindex="-1"></a>losses <span class="op">=</span> []</span>
-<span id="cb12-210"><a href="#cb12-210" aria-hidden="true" tabindex="-1"></a>model.train()</span>
-<span id="cb12-211"><a href="#cb12-211" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
-<span id="cb12-212"><a href="#cb12-212" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> model(x_t)             <span class="co"># model prediction</span></span>
-<span id="cb12-213"><a href="#cb12-213" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_func(y_pred, y_t)   <span class="co"># model loss</span></span>
-<span id="cb12-214"><a href="#cb12-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-215"><a href="#cb12-215" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()           <span class="co"># initalizations</span></span>
-<span id="cb12-216"><a href="#cb12-216" aria-hidden="true" tabindex="-1"></a>    loss.backward()                 <span class="co"># calculate new parameters</span></span>
-<span id="cb12-217"><a href="#cb12-217" aria-hidden="true" tabindex="-1"></a>    optimizer.step()                <span class="co"># update parameters</span></span>
-<span id="cb12-218"><a href="#cb12-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-219"><a href="#cb12-219" aria-hidden="true" tabindex="-1"></a>    losses.append(loss.item())      <span class="co"># track loss history</span></span>
-<span id="cb12-220"><a href="#cb12-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-221"><a href="#cb12-221" aria-hidden="true" tabindex="-1"></a><span class="co"># finished training. inspect model </span></span>
-<span id="cb12-222"><a href="#cb12-222" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Mean Squared Error (loss) = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.5f}</span><span class="ss">'</span>)</span>
-<span id="cb12-223"><a href="#cb12-223" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Trained Parameters'</span>)</span>
-<span id="cb12-224"><a href="#cb12-224" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'PyTorch: intercept =  </span><span class="sc">{</span>model<span class="sc">.</span>bias<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>model<span class="sc">.</span>weight<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
-<span id="cb12-225"><a href="#cb12-225" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'sklearn: intercept =  </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
-<span id="cb12-226"><a href="#cb12-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-227"><a href="#cb12-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-228"><a href="#cb12-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-229"><a href="#cb12-229" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
-<span id="cb12-230"><a href="#cb12-230" aria-hidden="true" tabindex="-1"></a><span class="fu">### Don't Panic !!!</span></span>
-<span id="cb12-231"><a href="#cb12-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-232"><a href="#cb12-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>looks more complicated than sklearn, but is much **more flexible and powerful** </span>
-<span id="cb12-233"><a href="#cb12-233" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**iterative approach is generic** and extends to much more complex models, far beyond linear.</span>
-<span id="cb12-234"><a href="#cb12-234" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>PyTorch supports all **modeling steps**: define model, define loss function, define optimizer, fit model, predict.</span>
-<span id="cb12-235"><a href="#cb12-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>There are **alternative frameworks**: TensorFlow/Keras, ... $\to$ Tutorial</span>
-<span id="cb12-236"><a href="#cb12-236" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I will use PyTorch, but it should be possible to transfer everything also to TF/Keras</span>
-<span id="cb12-237"><a href="#cb12-237" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>PyTorch has **new data structures** that need to get used to: <span class="in">`torch.Tensor`</span></span>
-<span id="cb12-238"><a href="#cb12-238" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>predictions less accurate (and slower) than with sklearn $\to$ iterations not yet converged</span>
-<span id="cb12-239"><a href="#cb12-239" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**loss (MSE)** can be monitored to assess convergence</span>
-<span id="cb12-240"><a href="#cb12-240" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-241"><a href="#cb12-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-242"><a href="#cb12-242" aria-hidden="true" tabindex="-1"></a><span class="fu">## Monitor Training</span></span>
-<span id="cb12-243"><a href="#cb12-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-246"><a href="#cb12-246" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-247"><a href="#cb12-247" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: monitor_loss</span></span>
-<span id="cb12-248"><a href="#cb12-248" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb12-249"><a href="#cb12-249" aria-hidden="true" tabindex="-1"></a>plt.plot(losses)</span>
-<span id="cb12-250"><a href="#cb12-250" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'loss'</span>)</span>
-<span id="cb12-251"><a href="#cb12-251" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'epoch'</span>)</span>
-<span id="cb12-252"><a href="#cb12-252" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Loss history'</span>)</span>
-<span id="cb12-253"><a href="#cb12-253" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb12-254"><a href="#cb12-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-255"><a href="#cb12-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-256"><a href="#cb12-256" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
-<span id="cb12-257"><a href="#cb12-257" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>loss $L$ should decrease for sensible parameter updates </span>
-<span id="cb12-258"><a href="#cb12-258" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>loss histories are the most important tools to assess learning progress</span>
-<span id="cb12-259"><a href="#cb12-259" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-260"><a href="#cb12-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-261"><a href="#cb12-261" aria-hidden="true" tabindex="-1"></a><span class="fu">## Making predictions</span></span>
-<span id="cb12-262"><a href="#cb12-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-263"><a href="#cb12-263" aria-hidden="true" tabindex="-1"></a>Even though our current best model is not very good,</span>
-<span id="cb12-264"><a href="#cb12-264" aria-hidden="true" tabindex="-1"></a>we already have a **blackbox** that allows us to</span>
-<span id="cb12-265"><a href="#cb12-265" aria-hidden="true" tabindex="-1"></a>make prediction for _any_ new data $x$. Like so:</span>
-<span id="cb12-266"><a href="#cb12-266" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-269"><a href="#cb12-269" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-270"><a href="#cb12-270" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: predictions_with_pytorch</span></span>
-<span id="cb12-271"><a href="#cb12-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-272"><a href="#cb12-272" aria-hidden="true" tabindex="-1"></a><span class="co"># define some new input data  x_new</span></span>
-<span id="cb12-273"><a href="#cb12-273" aria-hidden="true" tabindex="-1"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb12-274"><a href="#cb12-274" aria-hidden="true" tabindex="-1"></a>x_t <span class="op">=</span> torch.as_tensor(x_new, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb12-275"><a href="#cb12-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-276"><a href="#cb12-276" aria-hidden="true" tabindex="-1"></a><span class="co"># blackbox predcition</span></span>
-<span id="cb12-277"><a href="#cb12-277" aria-hidden="true" tabindex="-1"></a>y_new <span class="op">=</span> model(x_t) </span>
-<span id="cb12-278"><a href="#cb12-278" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-279"><a href="#cb12-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-280"><a href="#cb12-280" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-283"><a href="#cb12-283" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-284"><a href="#cb12-284" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pytorch_pred_plot</span></span>
-<span id="cb12-285"><a href="#cb12-285" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb12-286"><a href="#cb12-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-287"><a href="#cb12-287" aria-hidden="true" tabindex="-1"></a>intercept <span class="op">=</span> model.bias.item()</span>
-<span id="cb12-288"><a href="#cb12-288" aria-hidden="true" tabindex="-1"></a>slope <span class="op">=</span> model.weight.item()</span>
-<span id="cb12-289"><a href="#cb12-289" aria-hidden="true" tabindex="-1"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>intercept<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>slope<span class="sc">:.3f}</span><span class="ss">"</span></span>
-<span id="cb12-290"><a href="#cb12-290" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
-<span id="cb12-291"><a href="#cb12-291" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
-<span id="cb12-292"><a href="#cb12-292" aria-hidden="true" tabindex="-1"></a>plt.plot(x_new, y_new.detach(), label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
-<span id="cb12-293"><a href="#cb12-293" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
-<span id="cb12-294"><a href="#cb12-294" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"y"</span>)</span>
-<span id="cb12-295"><a href="#cb12-295" aria-hidden="true" tabindex="-1"></a>plt.title(title_str)</span>
-<span id="cb12-296"><a href="#cb12-296" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb12-297"><a href="#cb12-297" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb12-298"><a href="#cb12-298" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb12-299"><a href="#cb12-299" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-300"><a href="#cb12-300" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-301"><a href="#cb12-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-302"><a href="#cb12-302" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
-<span id="cb12-303"><a href="#cb12-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-304"><a href="#cb12-304" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>3 ways to do linear regression - 1 common goal: minimize loss (MSE)</span>
-<span id="cb12-305"><a href="#cb12-305" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Gauss (linear algebra), scikit-learn (Gauss + Python), PyTorch (iterations &amp; optimization)</span>
-<span id="cb12-306"><a href="#cb12-306" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-307"><a href="#cb12-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-308"><a href="#cb12-308" aria-hidden="true" tabindex="-1"></a><span class="al">![A simple `neuron` calculating a linear function.](images/neuron_linear.jpeg)</span></span>
-<span id="cb12-309"><a href="#cb12-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-310"><a href="#cb12-310" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-311"><a href="#cb12-311" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!--</span></span>
-<span id="cb12-312"><a href="#cb12-312" aria-hidden="true" tabindex="-1"></a><span class="co">## Try it yourself</span></span>
-<span id="cb12-313"><a href="#cb12-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-314"><a href="#cb12-314" aria-hidden="true" tabindex="-1"></a><span class="co">- The model is fitted iteratively (iterations = epochs) to reduce some loss function (here: *mean_squared error* MSE).</span></span>
-<span id="cb12-315"><a href="#cb12-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-316"><a href="#cb12-316" aria-hidden="true" tabindex="-1"></a><span class="co">- Change the number of epochs and/or the new data points $x\_new$. Observe the different results.</span></span>
-<span id="cb12-317"><a href="#cb12-317" aria-hidden="true" tabindex="-1"></a><span class="co">--&gt;</span></span>
-<span id="cb12-318"><a href="#cb12-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-319"><a href="#cb12-319" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-320"><a href="#cb12-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-321"><a href="#cb12-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-324"><a href="#cb12-324" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
-<span id="cb12-325"><a href="#cb12-325" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ols_python</span></span>
-<span id="cb12-326"><a href="#cb12-326" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb12-327"><a href="#cb12-327" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb12-328"><a href="#cb12-328" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_iris</span>
-<span id="cb12-329"><a href="#cb12-329" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
-<span id="cb12-330"><a href="#cb12-330" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
-<span id="cb12-331"><a href="#cb12-331" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb12-332"><a href="#cb12-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-333"><a href="#cb12-333" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load iris data</span></span>
-<span id="cb12-334"><a href="#cb12-334" aria-hidden="true" tabindex="-1"></a>iris_data <span class="op">=</span> load_iris(as_frame<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb12-335"><a href="#cb12-335" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> iris_data.data</span>
-<span id="cb12-336"><a href="#cb12-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-337"><a href="#cb12-337" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. munge and reshape data</span></span>
-<span id="cb12-338"><a href="#cb12-338" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> iris[<span class="st">'petal length (cm)'</span>]   <span class="co"># predictor</span></span>
-<span id="cb12-339"><a href="#cb12-339" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> iris[<span class="st">'petal width (cm)'</span>]    <span class="co"># response </span></span>
-<span id="cb12-340"><a href="#cb12-340" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x.to_numpy().reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="co"># shape it as samples x features</span></span>
-<span id="cb12-341"><a href="#cb12-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-342"><a href="#cb12-342" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. define model</span></span>
-<span id="cb12-343"><a href="#cb12-343" aria-hidden="true" tabindex="-1"></a>lm <span class="op">=</span> LinearRegression()  </span>
-<span id="cb12-344"><a href="#cb12-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-345"><a href="#cb12-345" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. fit / train model</span></span>
-<span id="cb12-346"><a href="#cb12-346" aria-hidden="true" tabindex="-1"></a>lm.fit(x, y)             </span>
-<span id="cb12-347"><a href="#cb12-347" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-348"><a href="#cb12-348" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. report model &amp; fit parameters</span></span>
-<span id="cb12-349"><a href="#cb12-349" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"R² score:"</span>, lm.score(x, y))</span>
-<span id="cb12-350"><a href="#cb12-350" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters: '</span>, lm.intercept_, lm.coef_)</span>
-<span id="cb12-351"><a href="#cb12-351" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-352"><a href="#cb12-352" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> lm.predict(x)                 <span class="co"># prediction</span></span>
-<span id="cb12-353"><a href="#cb12-353" aria-hidden="true" tabindex="-1"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)     <span class="co"># evaluate fit </span></span>
-<span id="cb12-354"><a href="#cb12-354" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error: '</span>, MSE)</span>
-<span id="cb12-355"><a href="#cb12-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1"></a><span class="co">---</span></span>
+<span id="cb12-2"><a href="#cb12-2"></a><span class="an">title:</span><span class="co"> What is Machine Learning ?</span></span>
+<span id="cb12-3"><a href="#cb12-3"></a><span class="an">jupyter:</span><span class="co"> pytorch</span></span>
+<span id="cb12-4"><a href="#cb12-4"></a><span class="an">eval:</span><span class="co"> true</span></span>
+<span id="cb12-5"><a href="#cb12-5"></a><span class="an">descriptions:</span><span class="co"> learning models from data</span></span>
+<span id="cb12-6"><a href="#cb12-6"></a><span class="an">image:</span><span class="co"> images/Sherlock.png</span></span>
+<span id="cb12-7"><a href="#cb12-7"></a><span class="co">#image: https://github.com/thomasmanke/ABS/raw/main/figures/Sherlock.png</span></span>
+<span id="cb12-8"><a href="#cb12-8"></a><span class="an">categories:</span></span>
+<span id="cb12-9"><a href="#cb12-9"></a><span class="co">  - sklearn</span></span>
+<span id="cb12-10"><a href="#cb12-10"></a><span class="co">  - pytorch</span></span>
+<span id="cb12-11"><a href="#cb12-11"></a><span class="co">  - machine learning</span></span>
+<span id="cb12-12"><a href="#cb12-12"></a><span class="co">  - loss function</span></span>
+<span id="cb12-13"><a href="#cb12-13"></a><span class="co">  - epochs</span></span>
+<span id="cb12-14"><a href="#cb12-14"></a><span class="co">  - training loop</span></span>
+<span id="cb12-15"><a href="#cb12-15"></a><span class="an">description:</span><span class="co"> Can machines learn?</span></span>
+<span id="cb12-16"><a href="#cb12-16"></a><span class="an">draft:</span><span class="co"> false</span></span>
+<span id="cb12-17"><a href="#cb12-17"></a><span class="co">---</span></span>
+<span id="cb12-18"><a href="#cb12-18"></a></span>
+<span id="cb12-19"><a href="#cb12-19"></a><span class="fu">## How do we recognize ("label") images? </span></span>
+<span id="cb12-20"><a href="#cb12-20"></a></span>
+<span id="cb12-21"><a href="#cb12-21"></a><span class="al">![“The principal difficulty ... lay in the fact of there being too much evidence. What was vital was overlaid and hidden by what was irrelevant. Of all the facts which were presented to us we had to pick just those which we deemed to be essential, and then piece them together in their order, so as to reconstruct this very remarkable chain of events."  Sherlock Holmes (The Naval treaty, 1893)](https://github.com/thomasmanke/ABS/raw/main/figures/Sherlock.png)</span></span>
+<span id="cb12-22"><a href="#cb12-22"></a></span>
+<span id="cb12-23"><a href="#cb12-23"></a></span>
+<span id="cb12-24"><a href="#cb12-24"></a>::: {.large-text}</span>
+<span id="cb12-25"><a href="#cb12-25"></a>Can we write a program to do the same?</span>
+<span id="cb12-26"><a href="#cb12-26"></a>:::</span>
+<span id="cb12-27"><a href="#cb12-27"></a></span>
+<span id="cb12-28"><a href="#cb12-28"></a></span>
+<span id="cb12-29"><a href="#cb12-29"></a><span class="fu">## A paradigm shift</span></span>
+<span id="cb12-30"><a href="#cb12-30"></a></span>
+<span id="cb12-31"><a href="#cb12-31"></a><span class="ss">- </span>Classical Programming: Rules (f) +  Data (X) --&gt; Answers (Y)   </span>
+<span id="cb12-32"><a href="#cb12-32"></a><span class="ss">- </span>Machine Learning: Answers (Y) + Data (X) --&gt; Rules (f)</span>
+<span id="cb12-33"><a href="#cb12-33"></a></span>
+<span id="cb12-34"><a href="#cb12-34"></a></span>
+<span id="cb12-35"><a href="#cb12-35"></a>**Quiz (5 min):**  A simpler challenge: Find the rule $y = f(x)$ for x and y below</span>
+<span id="cb12-36"><a href="#cb12-36"></a></span>
+<span id="cb12-37"><a href="#cb12-37"></a></span>
+<span id="cb12-40"><a href="#cb12-40"></a><span class="in">```{python}</span></span>
+<span id="cb12-41"><a href="#cb12-41"></a><span class="co">#| label: data</span></span>
+<span id="cb12-42"><a href="#cb12-42"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-43"><a href="#cb12-43"></a></span>
+<span id="cb12-44"><a href="#cb12-44"></a>x <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])     <span class="co"># Data</span></span>
+<span id="cb12-45"><a href="#cb12-45"></a>y <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>])     <span class="co"># Answer</span></span>
+<span id="cb12-46"><a href="#cb12-46"></a><span class="in">```</span></span>
+<span id="cb12-47"><a href="#cb12-47"></a></span>
+<span id="cb12-48"><a href="#cb12-48"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"margin-top: 20em;"</span><span class="dt">&gt;&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb12-49"><a href="#cb12-49"></a></span>
+<span id="cb12-52"><a href="#cb12-52"></a><span class="in">```{python}</span></span>
+<span id="cb12-53"><a href="#cb12-53"></a><span class="co">#| label: simple_plot</span></span>
+<span id="cb12-54"><a href="#cb12-54"></a><span class="co">#| echo: false</span></span>
+<span id="cb12-55"><a href="#cb12-55"></a></span>
+<span id="cb12-56"><a href="#cb12-56"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb12-57"><a href="#cb12-57"></a></span>
+<span id="cb12-58"><a href="#cb12-58"></a>plt.figure()</span>
+<span id="cb12-59"><a href="#cb12-59"></a>plt.plot(x,y,<span class="st">'o'</span>)</span>
+<span id="cb12-60"><a href="#cb12-60"></a>plt.xlabel(<span class="st">'x'</span>)</span>
+<span id="cb12-61"><a href="#cb12-61"></a>plt.ylabel(<span class="st">'y'</span>)</span>
+<span id="cb12-62"><a href="#cb12-62"></a>plt.title(<span class="st">'Visualizations often help'</span>)</span>
+<span id="cb12-63"><a href="#cb12-63"></a>plt.show()</span>
+<span id="cb12-64"><a href="#cb12-64"></a><span class="in">```</span></span>
+<span id="cb12-65"><a href="#cb12-65"></a></span>
+<span id="cb12-66"><a href="#cb12-66"></a>*Notice*: a more realistic scenario would allow for errors: $y = f(x) + \epsilon$</span>
+<span id="cb12-67"><a href="#cb12-67"></a></span>
+<span id="cb12-68"><a href="#cb12-68"></a></span>
+<span id="cb12-69"><a href="#cb12-69"></a></span>
+<span id="cb12-70"><a href="#cb12-70"></a></span>
+<span id="cb12-71"><a href="#cb12-71"></a><span class="fu">## The Math Way (Gauss: 1809)</span></span>
+<span id="cb12-72"><a href="#cb12-72"></a></span>
+<span id="cb12-73"><a href="#cb12-73"></a><span class="fu">### Model Definition</span></span>
+<span id="cb12-74"><a href="#cb12-74"></a></span>
+<span id="cb12-75"><a href="#cb12-75"></a>$$</span>
+<span id="cb12-76"><a href="#cb12-76"></a>\begin{align}</span>
+<span id="cb12-77"><a href="#cb12-77"></a>\mbox{Linear model:} ~~~&amp; y=f(x_i; a,b) = a  + b x_i <span class="sc">\\</span> <span class="sc">\\</span></span>
+<span id="cb12-78"><a href="#cb12-78"></a>\mbox{2 Paramters:} ~~~&amp; \theta = (a,b) ~~~~\mbox{same for all  } x_i</span>
+<span id="cb12-79"><a href="#cb12-79"></a>\end{align}</span>
+<span id="cb12-80"><a href="#cb12-80"></a>$$</span>
+<span id="cb12-81"><a href="#cb12-81"></a></span>
+<span id="cb12-82"><a href="#cb12-82"></a></span>
+<span id="cb12-83"><a href="#cb12-83"></a></span>
+<span id="cb12-84"><a href="#cb12-84"></a><span class="fu">### A goal</span></span>
+<span id="cb12-85"><a href="#cb12-85"></a></span>
+<span id="cb12-86"><a href="#cb12-86"></a>$$</span>
+<span id="cb12-87"><a href="#cb12-87"></a>\begin{align}</span>
+<span id="cb12-88"><a href="#cb12-88"></a>L(\theta) = \sum_i (y_i - f(x_i;\theta))^2  \to \mbox{minimize!}<span class="sc">\\</span></span>
+<span id="cb12-89"><a href="#cb12-89"></a>\underset{\theta}{\mbox{argmin}} ~L(\theta) \longrightarrow \hat{\theta}</span>
+<span id="cb12-90"><a href="#cb12-90"></a>\end{align}</span>
+<span id="cb12-91"><a href="#cb12-91"></a>$$</span>
+<span id="cb12-92"><a href="#cb12-92"></a></span>
+<span id="cb12-93"><a href="#cb12-93"></a><span class="ss">- </span>linear regression = ordinary least squares (OLS)</span>
+<span id="cb12-94"><a href="#cb12-94"></a><span class="ss">- </span>synonymous terms: goal = **loss function** = cost function = objective function =  ... </span>
+<span id="cb12-95"><a href="#cb12-95"></a><span class="ss">- </span>solving the goal = fitting = training = learning = parameter estimation = (linear) regression</span>
+<span id="cb12-96"><a href="#cb12-96"></a><span class="ss">- </span>for linear models: **fast and analytical** solution !!</span>
+<span id="cb12-97"><a href="#cb12-97"></a></span>
+<span id="cb12-98"><a href="#cb12-98"></a><span class="fu">### Optimal Paramters</span></span>
+<span id="cb12-99"><a href="#cb12-99"></a></span>
+<span id="cb12-100"><a href="#cb12-100"></a>$$</span>
+<span id="cb12-101"><a href="#cb12-101"></a> \hat{\theta} = (a,b) = (-1,2)</span>
+<span id="cb12-102"><a href="#cb12-102"></a>$$</span>
+<span id="cb12-103"><a href="#cb12-103"></a></span>
+<span id="cb12-104"><a href="#cb12-104"></a><span class="fu">### Predictions</span></span>
+<span id="cb12-105"><a href="#cb12-105"></a></span>
+<span id="cb12-106"><a href="#cb12-106"></a>run best model for new values, e.g. $x= (10, -40, \ldots)$</span>
+<span id="cb12-107"><a href="#cb12-107"></a></span>
+<span id="cb12-110"><a href="#cb12-110"></a><span class="in">```{python}</span></span>
+<span id="cb12-111"><a href="#cb12-111"></a><span class="co">#| label: new_data</span></span>
+<span id="cb12-112"><a href="#cb12-112"></a>x_new <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="op">-</span><span class="dv">40</span>])</span>
+<span id="cb12-113"><a href="#cb12-113"></a>y_new <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="op">+</span> <span class="fl">2.0</span><span class="op">*</span>x_new</span>
+<span id="cb12-114"><a href="#cb12-114"></a><span class="bu">print</span>(<span class="st">'predictions: '</span>, x_new, <span class="st">"-&gt;"</span>, y_new)</span>
+<span id="cb12-115"><a href="#cb12-115"></a><span class="in">```</span></span>
+<span id="cb12-116"><a href="#cb12-116"></a></span>
+<span id="cb12-117"><a href="#cb12-117"></a></span>
+<span id="cb12-118"><a href="#cb12-118"></a>::: callout-important</span>
+<span id="cb12-119"><a href="#cb12-119"></a><span class="fu">### Modeling Steps</span></span>
+<span id="cb12-120"><a href="#cb12-120"></a></span>
+<span id="cb12-121"><a href="#cb12-121"></a><span class="ss">- </span>define the data</span>
+<span id="cb12-122"><a href="#cb12-122"></a><span class="ss">- </span>define the model</span>
+<span id="cb12-123"><a href="#cb12-123"></a><span class="ss">- </span>fit parameters</span>
+<span id="cb12-124"><a href="#cb12-124"></a><span class="ss">- </span>evaluate model</span>
+<span id="cb12-125"><a href="#cb12-125"></a><span class="ss">- </span>use model (predict)</span>
+<span id="cb12-126"><a href="#cb12-126"></a>:::</span>
+<span id="cb12-127"><a href="#cb12-127"></a></span>
+<span id="cb12-128"><a href="#cb12-128"></a><span class="fu">## The Python way (sklearn: 2013)</span></span>
+<span id="cb12-129"><a href="#cb12-129"></a></span>
+<span id="cb12-130"><a href="#cb12-130"></a></span>
+<span id="cb12-133"><a href="#cb12-133"></a><span class="in">```{python}</span></span>
+<span id="cb12-134"><a href="#cb12-134"></a><span class="co">#| label: sklearn</span></span>
+<span id="cb12-135"><a href="#cb12-135"></a><span class="im">from</span> sklearn <span class="im">import</span> linear_model</span>
+<span id="cb12-136"><a href="#cb12-136"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
+<span id="cb12-137"><a href="#cb12-137"></a></span>
+<span id="cb12-138"><a href="#cb12-138"></a>lm <span class="op">=</span> linear_model.LinearRegression()  <span class="co"># define model</span></span>
+<span id="cb12-139"><a href="#cb12-139"></a>xr <span class="op">=</span> x.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>)                  <span class="co"># define data (+restructuring for specific tool) </span></span>
+<span id="cb12-140"><a href="#cb12-140"></a></span>
+<span id="cb12-141"><a href="#cb12-141"></a>lm.fit(xr, y)             </span>
+<span id="cb12-142"><a href="#cb12-142"></a></span>
+<span id="cb12-143"><a href="#cb12-143"></a><span class="co"># report fit</span></span>
+<span id="cb12-144"><a href="#cb12-144"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters       '</span>, lm.intercept_, lm.coef_)</span>
+<span id="cb12-145"><a href="#cb12-145"></a></span>
+<span id="cb12-146"><a href="#cb12-146"></a>yp <span class="op">=</span> lm.predict(xr)                   <span class="co"># prediction</span></span>
+<span id="cb12-147"><a href="#cb12-147"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)        <span class="co"># evaluate fit. other scores: R2=lm.score(xr, y)</span></span>
+<span id="cb12-148"><a href="#cb12-148"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error:     '</span>, MSE)</span>
+<span id="cb12-149"><a href="#cb12-149"></a></span>
+<span id="cb12-150"><a href="#cb12-150"></a><span class="co"># predict y for some new x</span></span>
+<span id="cb12-151"><a href="#cb12-151"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb12-152"><a href="#cb12-152"></a>y_new <span class="op">=</span> lm.predict(x_new.reshape(<span class="op">-</span><span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb12-153"><a href="#cb12-153"></a><span class="in">```</span></span>
+<span id="cb12-154"><a href="#cb12-154"></a></span>
+<span id="cb12-157"><a href="#cb12-157"></a><span class="in">```{python}</span></span>
+<span id="cb12-158"><a href="#cb12-158"></a><span class="co">#| label: sklearn_pred_plot</span></span>
+<span id="cb12-159"><a href="#cb12-159"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb12-160"><a href="#cb12-160"></a></span>
+<span id="cb12-161"><a href="#cb12-161"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>MSE<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb12-162"><a href="#cb12-162"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb12-163"><a href="#cb12-163"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
+<span id="cb12-164"><a href="#cb12-164"></a>plt.plot(x_new, y_new, label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
+<span id="cb12-165"><a href="#cb12-165"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb12-166"><a href="#cb12-166"></a>plt.ylabel(<span class="st">"y"</span>)</span>
+<span id="cb12-167"><a href="#cb12-167"></a>plt.title(title_str)</span>
+<span id="cb12-168"><a href="#cb12-168"></a>plt.legend()</span>
+<span id="cb12-169"><a href="#cb12-169"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb12-170"><a href="#cb12-170"></a>plt.show()</span>
+<span id="cb12-171"><a href="#cb12-171"></a><span class="in">```</span></span>
+<span id="cb12-172"><a href="#cb12-172"></a></span>
+<span id="cb12-173"><a href="#cb12-173"></a></span>
+<span id="cb12-174"><a href="#cb12-174"></a><span class="fu">## The PyTorch Way (2025)</span></span>
+<span id="cb12-175"><a href="#cb12-175"></a></span>
+<span id="cb12-176"><a href="#cb12-176"></a>Learn parameters by iterative improvements</span>
+<span id="cb12-177"><a href="#cb12-177"></a></span>
+<span id="cb12-178"><a href="#cb12-178"></a>$$</span>
+<span id="cb12-179"><a href="#cb12-179"></a>\begin{array}{ll}</span>
+<span id="cb12-180"><a href="#cb12-180"></a>\textbf{Input:} &amp; <span class="sc">\{</span>(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)<span class="sc">\}</span> <span class="sc">\\</span></span>
+<span id="cb12-181"><a href="#cb12-181"></a>\textbf{Initialize:} &amp; \theta \text{ randomly} <span class="sc">\\</span></span>
+<span id="cb12-182"><a href="#cb12-182"></a>\textbf{Repeat:} &amp; <span class="sc">\\</span></span>
+<span id="cb12-183"><a href="#cb12-183"></a>&amp; y_{\mathrm{pred}} \gets f(x; \theta) <span class="sc">\\</span></span>
+<span id="cb12-184"><a href="#cb12-184"></a>&amp; L \gets L(y_{\mathrm{pred}}, y) <span class="sc">\\</span></span>
+<span id="cb12-185"><a href="#cb12-185"></a>&amp; \theta \gets \text{update}(\theta, L) <span class="sc">\\</span></span>
+<span id="cb12-186"><a href="#cb12-186"></a>\textbf{Until:} &amp; \text{stopping criterion is met}</span>
+<span id="cb12-187"><a href="#cb12-187"></a>\end{array}</span>
+<span id="cb12-188"><a href="#cb12-188"></a>$$</span>
+<span id="cb12-189"><a href="#cb12-189"></a></span>
+<span id="cb12-190"><a href="#cb12-190"></a></span>
+<span id="cb12-191"><a href="#cb12-191"></a></span>
+<span id="cb12-194"><a href="#cb12-194"></a><span class="in">```{python}</span></span>
+<span id="cb12-195"><a href="#cb12-195"></a><span class="co">#| label: pytorch</span></span>
+<span id="cb12-196"><a href="#cb12-196"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-197"><a href="#cb12-197"></a><span class="im">import</span> torch</span>
+<span id="cb12-198"><a href="#cb12-198"></a><span class="bu">print</span>(<span class="st">'torch version:'</span>, torch.__version__)</span>
+<span id="cb12-199"><a href="#cb12-199"></a></span>
+<span id="cb12-200"><a href="#cb12-200"></a><span class="co"># convert to tensor, type and reshape to column vector</span></span>
+<span id="cb12-201"><a href="#cb12-201"></a>x_t <span class="op">=</span> torch.as_tensor(x, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb12-202"><a href="#cb12-202"></a>y_t <span class="op">=</span> torch.as_tensor(y, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb12-203"><a href="#cb12-203"></a></span>
+<span id="cb12-204"><a href="#cb12-204"></a>model <span class="op">=</span> torch.nn.Linear(<span class="dv">1</span>,<span class="dv">1</span>) <span class="co"># define black box model (1 input and 1 output)</span></span>
+<span id="cb12-205"><a href="#cb12-205"></a>loss_func <span class="op">=</span> torch.nn.MSELoss()</span>
+<span id="cb12-206"><a href="#cb12-206"></a>optimizer <span class="op">=</span> torch.optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
+<span id="cb12-207"><a href="#cb12-207"></a></span>
+<span id="cb12-208"><a href="#cb12-208"></a><span class="co"># training loop</span></span>
+<span id="cb12-209"><a href="#cb12-209"></a>losses <span class="op">=</span> []</span>
+<span id="cb12-210"><a href="#cb12-210"></a>model.train()</span>
+<span id="cb12-211"><a href="#cb12-211"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
+<span id="cb12-212"><a href="#cb12-212"></a>    y_pred <span class="op">=</span> model(x_t)             <span class="co"># model prediction</span></span>
+<span id="cb12-213"><a href="#cb12-213"></a>    loss <span class="op">=</span> loss_func(y_pred, y_t)   <span class="co"># model loss</span></span>
+<span id="cb12-214"><a href="#cb12-214"></a></span>
+<span id="cb12-215"><a href="#cb12-215"></a>    optimizer.zero_grad()           <span class="co"># initalizations</span></span>
+<span id="cb12-216"><a href="#cb12-216"></a>    loss.backward()                 <span class="co"># calculate new parameters</span></span>
+<span id="cb12-217"><a href="#cb12-217"></a>    optimizer.step()                <span class="co"># update parameters</span></span>
+<span id="cb12-218"><a href="#cb12-218"></a></span>
+<span id="cb12-219"><a href="#cb12-219"></a>    losses.append(loss.item())      <span class="co"># track loss history</span></span>
+<span id="cb12-220"><a href="#cb12-220"></a></span>
+<span id="cb12-221"><a href="#cb12-221"></a><span class="co"># finished training. inspect model </span></span>
+<span id="cb12-222"><a href="#cb12-222"></a><span class="bu">print</span>(<span class="ss">f'Mean Squared Error (loss) = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.5f}</span><span class="ss">'</span>)</span>
+<span id="cb12-223"><a href="#cb12-223"></a><span class="bu">print</span>(<span class="st">'Trained Parameters'</span>)</span>
+<span id="cb12-224"><a href="#cb12-224"></a><span class="bu">print</span>(<span class="ss">f'PyTorch: intercept =  </span><span class="sc">{</span>model<span class="sc">.</span>bias<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>model<span class="sc">.</span>weight<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb12-225"><a href="#cb12-225"></a><span class="bu">print</span>(<span class="ss">f'sklearn: intercept =  </span><span class="sc">{</span>lm<span class="sc">.</span>intercept_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">,  slope=</span><span class="sc">{</span>lm<span class="sc">.</span>coef_<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">'</span>)</span>
+<span id="cb12-226"><a href="#cb12-226"></a><span class="in">```</span></span>
+<span id="cb12-227"><a href="#cb12-227"></a></span>
+<span id="cb12-228"><a href="#cb12-228"></a></span>
+<span id="cb12-229"><a href="#cb12-229"></a>::: callout-note</span>
+<span id="cb12-230"><a href="#cb12-230"></a><span class="fu">### Don't Panic !!!</span></span>
+<span id="cb12-231"><a href="#cb12-231"></a></span>
+<span id="cb12-232"><a href="#cb12-232"></a><span class="ss">- </span>looks more complicated than sklearn, but is much **more flexible and powerful** </span>
+<span id="cb12-233"><a href="#cb12-233"></a><span class="ss">- </span>**iterative approach is generic** and extends to much more complex models, far beyond linear.</span>
+<span id="cb12-234"><a href="#cb12-234"></a><span class="ss">- </span>PyTorch supports all **modeling steps**: define model, define loss function, define optimizer, fit model, predict.</span>
+<span id="cb12-235"><a href="#cb12-235"></a><span class="ss">- </span>There are **alternative frameworks**: TensorFlow/Keras, ... $\to$ Tutorial</span>
+<span id="cb12-236"><a href="#cb12-236"></a><span class="ss">- </span>I will use PyTorch, but it should be possible to transfer everything also to TF/Keras</span>
+<span id="cb12-237"><a href="#cb12-237"></a><span class="ss">- </span>PyTorch has **new data structures** that need to get used to: <span class="in">`torch.Tensor`</span></span>
+<span id="cb12-238"><a href="#cb12-238"></a><span class="ss">- </span>predictions less accurate (and slower) than with sklearn $\to$ iterations not yet converged</span>
+<span id="cb12-239"><a href="#cb12-239"></a><span class="ss">- </span>**loss (MSE)** can be monitored to assess convergence</span>
+<span id="cb12-240"><a href="#cb12-240"></a>:::</span>
+<span id="cb12-241"><a href="#cb12-241"></a></span>
+<span id="cb12-242"><a href="#cb12-242"></a><span class="fu">## Monitor Training</span></span>
+<span id="cb12-243"><a href="#cb12-243"></a></span>
+<span id="cb12-246"><a href="#cb12-246"></a><span class="in">```{python}</span></span>
+<span id="cb12-247"><a href="#cb12-247"></a><span class="co">#| label: monitor_loss</span></span>
+<span id="cb12-248"><a href="#cb12-248"></a>plt.figure()</span>
+<span id="cb12-249"><a href="#cb12-249"></a>plt.plot(losses)</span>
+<span id="cb12-250"><a href="#cb12-250"></a>plt.ylabel(<span class="st">'loss'</span>)</span>
+<span id="cb12-251"><a href="#cb12-251"></a>plt.xlabel(<span class="st">'epoch'</span>)</span>
+<span id="cb12-252"><a href="#cb12-252"></a>plt.title(<span class="st">'Loss history'</span>)</span>
+<span id="cb12-253"><a href="#cb12-253"></a>plt.show()</span>
+<span id="cb12-254"><a href="#cb12-254"></a><span class="in">```</span></span>
+<span id="cb12-255"><a href="#cb12-255"></a></span>
+<span id="cb12-256"><a href="#cb12-256"></a>::: callout-note</span>
+<span id="cb12-257"><a href="#cb12-257"></a><span class="ss">- </span>loss $L$ should decrease for sensible parameter updates </span>
+<span id="cb12-258"><a href="#cb12-258"></a><span class="ss">- </span>loss histories are the most important tools to assess learning progress</span>
+<span id="cb12-259"><a href="#cb12-259"></a>:::</span>
+<span id="cb12-260"><a href="#cb12-260"></a></span>
+<span id="cb12-261"><a href="#cb12-261"></a><span class="fu">## Making predictions</span></span>
+<span id="cb12-262"><a href="#cb12-262"></a></span>
+<span id="cb12-263"><a href="#cb12-263"></a>Even though our current best model is not very good,</span>
+<span id="cb12-264"><a href="#cb12-264"></a>we already have a **blackbox** that allows us to</span>
+<span id="cb12-265"><a href="#cb12-265"></a>make prediction for _any_ new data $x$. Like so:</span>
+<span id="cb12-266"><a href="#cb12-266"></a></span>
+<span id="cb12-269"><a href="#cb12-269"></a><span class="in">```{python}</span></span>
+<span id="cb12-270"><a href="#cb12-270"></a><span class="co">#| label: predictions_with_pytorch</span></span>
+<span id="cb12-271"><a href="#cb12-271"></a></span>
+<span id="cb12-272"><a href="#cb12-272"></a><span class="co"># define some new input data  x_new</span></span>
+<span id="cb12-273"><a href="#cb12-273"></a>x_new <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb12-274"><a href="#cb12-274"></a>x_t <span class="op">=</span> torch.as_tensor(x_new, dtype<span class="op">=</span>torch.float32).view(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb12-275"><a href="#cb12-275"></a></span>
+<span id="cb12-276"><a href="#cb12-276"></a><span class="co"># blackbox predcition</span></span>
+<span id="cb12-277"><a href="#cb12-277"></a>y_new <span class="op">=</span> model(x_t) </span>
+<span id="cb12-278"><a href="#cb12-278"></a><span class="in">```</span></span>
+<span id="cb12-279"><a href="#cb12-279"></a></span>
+<span id="cb12-280"><a href="#cb12-280"></a></span>
+<span id="cb12-283"><a href="#cb12-283"></a><span class="in">```{python}</span></span>
+<span id="cb12-284"><a href="#cb12-284"></a><span class="co">#| label: pytorch_pred_plot</span></span>
+<span id="cb12-285"><a href="#cb12-285"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb12-286"><a href="#cb12-286"></a></span>
+<span id="cb12-287"><a href="#cb12-287"></a>intercept <span class="op">=</span> model.bias.item()</span>
+<span id="cb12-288"><a href="#cb12-288"></a>slope <span class="op">=</span> model.weight.item()</span>
+<span id="cb12-289"><a href="#cb12-289"></a>title_str <span class="op">=</span> <span class="ss">f"Loss = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.3f}</span><span class="ss">; Intercept = </span><span class="sc">{</span>intercept<span class="sc">:.3f}</span><span class="ss">, Slope = </span><span class="sc">{</span>slope<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb12-290"><a href="#cb12-290"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">4</span>))</span>
+<span id="cb12-291"><a href="#cb12-291"></a>plt.plot(x, y, <span class="st">'o'</span>, label<span class="op">=</span><span class="st">"Data"</span>)</span>
+<span id="cb12-292"><a href="#cb12-292"></a>plt.plot(x_new, y_new.detach(), label<span class="op">=</span><span class="st">"Model prediction"</span>)</span>
+<span id="cb12-293"><a href="#cb12-293"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb12-294"><a href="#cb12-294"></a>plt.ylabel(<span class="st">"y"</span>)</span>
+<span id="cb12-295"><a href="#cb12-295"></a>plt.title(title_str)</span>
+<span id="cb12-296"><a href="#cb12-296"></a>plt.legend()</span>
+<span id="cb12-297"><a href="#cb12-297"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb12-298"><a href="#cb12-298"></a>plt.show()</span>
+<span id="cb12-299"><a href="#cb12-299"></a><span class="in">```</span></span>
+<span id="cb12-300"><a href="#cb12-300"></a></span>
+<span id="cb12-301"><a href="#cb12-301"></a></span>
+<span id="cb12-302"><a href="#cb12-302"></a><span class="fu">## Summary</span></span>
+<span id="cb12-303"><a href="#cb12-303"></a></span>
+<span id="cb12-304"><a href="#cb12-304"></a><span class="ss">- </span>3 ways to do linear regression - 1 common goal: minimize loss (MSE)</span>
+<span id="cb12-305"><a href="#cb12-305"></a><span class="ss">- </span>Gauss (linear algebra), scikit-learn (Gauss + Python), PyTorch (iterations &amp; optimization)</span>
+<span id="cb12-306"><a href="#cb12-306"></a></span>
+<span id="cb12-307"><a href="#cb12-307"></a></span>
+<span id="cb12-308"><a href="#cb12-308"></a><span class="al">![A simple `neuron` calculating a linear function.](images/neuron_linear.jpeg)</span></span>
+<span id="cb12-309"><a href="#cb12-309"></a></span>
+<span id="cb12-310"><a href="#cb12-310"></a></span>
+<span id="cb12-311"><a href="#cb12-311"></a><span class="co">&lt;!--</span></span>
+<span id="cb12-312"><a href="#cb12-312"></a><span class="co">## Try it yourself</span></span>
+<span id="cb12-313"><a href="#cb12-313"></a></span>
+<span id="cb12-314"><a href="#cb12-314"></a><span class="co">- The model is fitted iteratively (iterations = epochs) to reduce some loss function (here: *mean_squared error* MSE).</span></span>
+<span id="cb12-315"><a href="#cb12-315"></a></span>
+<span id="cb12-316"><a href="#cb12-316"></a><span class="co">- Change the number of epochs and/or the new data points $x\_new$. Observe the different results.</span></span>
+<span id="cb12-317"><a href="#cb12-317"></a><span class="co">--&gt;</span></span>
+<span id="cb12-318"><a href="#cb12-318"></a></span>
+<span id="cb12-319"><a href="#cb12-319"></a></span>
+<span id="cb12-320"><a href="#cb12-320"></a></span>
+<span id="cb12-321"><a href="#cb12-321"></a></span>
+<span id="cb12-324"><a href="#cb12-324"></a><span class="in">```{python}</span></span>
+<span id="cb12-325"><a href="#cb12-325"></a><span class="co">#| label: ols_python</span></span>
+<span id="cb12-326"><a href="#cb12-326"></a><span class="co">#| eval: false</span></span>
+<span id="cb12-327"><a href="#cb12-327"></a><span class="co">#| echo: false</span></span>
+<span id="cb12-328"><a href="#cb12-328"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_iris</span>
+<span id="cb12-329"><a href="#cb12-329"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb12-330"><a href="#cb12-330"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
+<span id="cb12-331"><a href="#cb12-331"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb12-332"><a href="#cb12-332"></a></span>
+<span id="cb12-333"><a href="#cb12-333"></a><span class="co"># 1. Load iris data</span></span>
+<span id="cb12-334"><a href="#cb12-334"></a>iris_data <span class="op">=</span> load_iris(as_frame<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-335"><a href="#cb12-335"></a>X <span class="op">=</span> iris_data.data</span>
+<span id="cb12-336"><a href="#cb12-336"></a></span>
+<span id="cb12-337"><a href="#cb12-337"></a><span class="co"># 2. munge and reshape data</span></span>
+<span id="cb12-338"><a href="#cb12-338"></a>x <span class="op">=</span> iris[<span class="st">'petal length (cm)'</span>]   <span class="co"># predictor</span></span>
+<span id="cb12-339"><a href="#cb12-339"></a>y <span class="op">=</span> iris[<span class="st">'petal width (cm)'</span>]    <span class="co"># response </span></span>
+<span id="cb12-340"><a href="#cb12-340"></a>x <span class="op">=</span> x.to_numpy().reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="co"># shape it as samples x features</span></span>
+<span id="cb12-341"><a href="#cb12-341"></a></span>
+<span id="cb12-342"><a href="#cb12-342"></a><span class="co"># 3. define model</span></span>
+<span id="cb12-343"><a href="#cb12-343"></a>lm <span class="op">=</span> LinearRegression()  </span>
+<span id="cb12-344"><a href="#cb12-344"></a></span>
+<span id="cb12-345"><a href="#cb12-345"></a><span class="co"># 4. fit / train model</span></span>
+<span id="cb12-346"><a href="#cb12-346"></a>lm.fit(x, y)             </span>
+<span id="cb12-347"><a href="#cb12-347"></a></span>
+<span id="cb12-348"><a href="#cb12-348"></a><span class="co"># 5. report model &amp; fit parameters</span></span>
+<span id="cb12-349"><a href="#cb12-349"></a><span class="bu">print</span>(<span class="st">"R² score:"</span>, lm.score(x, y))</span>
+<span id="cb12-350"><a href="#cb12-350"></a><span class="bu">print</span>(<span class="st">'Fitted Parameters: '</span>, lm.intercept_, lm.coef_)</span>
+<span id="cb12-351"><a href="#cb12-351"></a></span>
+<span id="cb12-352"><a href="#cb12-352"></a>yp <span class="op">=</span> lm.predict(x)                 <span class="co"># prediction</span></span>
+<span id="cb12-353"><a href="#cb12-353"></a>MSE<span class="op">=</span> mean_squared_error(y, yp)     <span class="co"># evaluate fit </span></span>
+<span id="cb12-354"><a href="#cb12-354"></a><span class="bu">print</span>(<span class="st">'Mean Squared Error: '</span>, MSE)</span>
+<span id="cb12-355"><a href="#cb12-355"></a><span class="in">```</span></span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

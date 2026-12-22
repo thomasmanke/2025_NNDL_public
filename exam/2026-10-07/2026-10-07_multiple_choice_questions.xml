@@ -1,0 +1,684 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_01</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What does the universal approximation theorem establish?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_01</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Enough parameters guarantee successful training.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Sufficient capacity permits close approximation, but does not guarantee successful training or generalization.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A trained network predicts every unseen sample correctly.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The choice of loss function does not affect learning.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_02</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What can stacked fully connected layers with biases but no nonlinear activations represent?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_02</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Any nonlinear function with enough hidden neurons.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Only a constant, independent of the input.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A decision tree with one level per layer.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A linear combination of the inputs plus a constant.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_03</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A fully connected network has 3 inputs, 4 hidden neurons and 2 outputs. Both layers have biases. How many parameters are trainable?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_03</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;26&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;20&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;22&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;32&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_04</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Given a floating-point tensor &lt;code&gt;x&lt;/code&gt; with shape &lt;code&gt;(8, 4)&lt;/code&gt;, what is the shape of &lt;code&gt;scores&lt;/code&gt;?&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;model = nn.Sequential(
+    nn.Linear(4, 6),
+    nn.ReLU(),
+    nn.Linear(6, 2)
+)
+scores = model(x)&lt;/code&gt;&lt;/pre&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_04</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;(6, 2)&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;(4, 2)&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;&lt;code&gt;(8, 2)&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;(8, 6)&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_05</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What do Dice and Jaccard coefficients measure in segmentation?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_05</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The number of trainable model parameters.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The overlap between predicted and reference masks.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The time needed to classify an image.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The average brightness of an image.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_06</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why are intermediate activations retained for backpropagation?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_06</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;To evaluate local derivatives and propagate gradients.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To replace the target labels.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To become additional trainable parameters.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To give every neuron the same gradient.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_07</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Which adjustment directly reduces overly large gradient-descent updates?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_07</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Increase the number of output classes.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Replace labels with model predictions.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Remove the validation set.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Reduce the learning rate.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_08</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why can large positive or negative inputs to sigmoid units slow learning in early layers?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_08</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Sigmoid outputs become negative.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Loss computation stops automatically.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Small derivatives multiply during backpropagation, shrinking gradients.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Weights are reset to zero after each forward pass.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_09</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is an advantage of mini-batches over full-dataset training steps?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_09</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Lower per-step memory demand, using noisy gradient estimates.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Identical gradients at every update.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;No need for a separate test set.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Every update reduces the loss on every sample.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_10</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How does Adam differ from basic SGD without momentum?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_10</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It determines labels without supervision.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It updates biases but not weights.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It avoids computing gradients.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It uses running estimates of gradients and squared gradients.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_11</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Training loss keeps falling, but validation loss is lowest at epoch 12 and then rises. Which checkpoint should be selected using validation loss?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_11</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The final checkpoint.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The checkpoint at epoch 12.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The checkpoint with the best repeatedly checked test loss.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The checkpoint with the most parameters.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_12</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How should mean and standard deviation be obtained for standardizing training and test data?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_12</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Estimate them from the combined training and test sets.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Estimate them separately for each test sample.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Estimate them from training data and reuse them for test data.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Standardize training data but leave test data unchanged.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_13</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How should transformations for label-preserving data augmentation be chosen?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_13</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Apply the same transformations to every dataset.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Use transformations that reflect the problem&amp;#x27;s symmetries and preserve label meaning.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Use any transformation that changes the input substantially.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Always include rotations and reflections for image data.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_14</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;How does standard PyTorch &lt;code&gt;nn.Dropout&lt;/code&gt; behave in evaluation mode?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_14</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;It passes activations through unchanged.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It permanently deletes connected weights.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It doubles the probability of dropping activations.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;It updates weights using test labels.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_15</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A classifier outputs &lt;code&gt;[-2, 1, 3]&lt;/code&gt; before softmax. What are these values?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_15</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Invalid outputs because they are outside zero to one.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Class probabilities, since there are three values.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Evidence that the first class is impossible.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Unnormalized class scores.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_16</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;All logits, with a unique maximum, are multiplied by a constant greater than one before softmax. What changes?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_16</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The highest-scoring class changes.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;All probabilities become equal.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The highest-scoring class stays the same and its probability increases.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The probabilities no longer sum to one.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_17</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A convolution uses a &lt;code&gt;3 × 3&lt;/code&gt; kernel, stride 1 and no padding. For an &lt;code&gt;8 × 8&lt;/code&gt; input, what is the spatial output size?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_17</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;&lt;code&gt;6 × 6&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;8 × 8&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;4 × 4&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;&lt;code&gt;10 × 10&lt;/code&gt;&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_18</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What does weight sharing mean in a convolutional layer?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_18</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;All filters in all layers have identical weights.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Each spatial position has separately learned filter weights.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Filter weights are copied from class labels.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The same filter weights are used at different spatial positions.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_19</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What does backpropagation compute during neural-network training?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_19</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Derivatives of the weights with respect to the loss.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Derivatives of the loss with respect to the trainable weights and biases.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The optimal learning rate for each training epoch.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The final parameter values without an optimizer step.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_20</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A pretrained 1,000-class CNN is adapted to four classes with its feature extractor frozen. What must change?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_20</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Use only the first four existing outputs.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Randomize every convolutional filter.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Replace the classifier with one producing four scores.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Remove all nonlinear activations.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_21</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Of 100 samples, 95 are negative and 5 positive. A classifier predicts negative for all samples. What are its accuracy and positive-class recall?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_21</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Accuracy 5%; recall 100%.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Accuracy 95%; recall 100%.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Accuracy 100%; recall 0%.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Accuracy 95%; recall 0%.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_22</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What is the purpose of a stratified train/validation split by class label?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_22</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;Approximately preserve class proportions in both subsets.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Put every rare-class sample in validation.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Make all classes equally frequent regardless of the original data.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;Put the same samples in training and validation.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_23</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What output distinguishes semantic segmentation from image classification?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_23</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;One class label for the whole image.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The number of training images.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;A class score or label for each pixel.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;A list of trainable parameter names.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_24</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;Why does U-Net pass encoder feature maps to corresponding decoder stages?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_24</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To replace training masks with input images.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;To restore spatial detail during upsampling.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To remove all decoder parameters.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;To assign only one label to each image.&lt;/p&gt;</text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NNDL_2026_10_07_MCQ_25</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;What determines the first principal component in PCA?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_MCQ_25</idnumber>
+    <single>true</single>
+    <shuffleanswers>false</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The direction that best separates class labels.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The original feature with the largest mean.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>&lt;p&gt;The direction guaranteeing highest classification accuracy.&lt;/p&gt;</text>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>&lt;p&gt;The direction of greatest feature variance, without using class labels.&lt;/p&gt;</text>
+    </answer>
+  </question>
+</quiz>

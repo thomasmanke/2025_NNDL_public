@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<quiz>
+  <question type="essay">
+    <name>
+      <text>NNDL_2026_10_07_LE_34</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A clinical dataset contains patient measurements and labels for four diagnostic groups. Each patient belongs to exactly one group. One group has far fewer examples than the others.&lt;/p&gt;
+&lt;p&gt;You are tasked with designing a neural network that predicts these groups, using cross-entropy as the starting loss function.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;A. Loss and learning (3 points)&lt;/strong&gt;&lt;br /&gt;Explain how cross-entropy connects the predicted class probabilities to the known labels. Why is a differentiable loss useful for training? Describe how its gradients are used to update the network parameters.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;B. Adapting the loss (3 points)&lt;/strong&gt;&lt;br /&gt;Explain how class weighting can address the unequal group sizes and how an L2 penalty can help reduce overfitting. Why might minimizing standard cross-entropy alone be insufficient for the medical task, particularly when missing patients in the rare diagnostic group has serious consequences?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>6</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_LE_34</idnumber>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>20</responsefieldlines>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <graderinfo format="html">
+      <text>&lt;ul&gt;&lt;li&gt;A1 (1 point): cross-entropy compares predicted class probabilities with the known labels; assigning a low probability to the true class produces a larger loss.&lt;/li&gt;&lt;li&gt;A2 (1 point): differentiability provides loss gradients with respect to trainable parameters, computed through backpropagation, that indicate how parameter changes affect the loss.&lt;/li&gt;&lt;li&gt;A3 (1 point): the optimizer uses these gradients to update weights and biases, for example by taking a step opposite the gradient scaled by the learning rate.&lt;/li&gt;&lt;li&gt;B1 (1 point): class weighting increases the contribution of errors on selected classes, such as the rare group, so their influence is not overwhelmed by the more numerous groups.&lt;/li&gt;&lt;li&gt;B2 (1 point): an L2 penalty adds a term based on squared weight magnitudes, discouraging large weights and helping limit overfitting; it does not directly correct class imbalance.&lt;/li&gt;&lt;li&gt;B3 (1 point): standard cross-entropy can be dominated by common groups and does not automatically encode the serious consequences of missing rare-group patients. A low aggregate loss can coexist with clinically unacceptable false negatives in that group. Accept an equivalent explanation about unequal error costs and rare-class recall.&lt;/li&gt;&lt;/ul&gt;</text>
+    </graderinfo>
+  </question>
+  <question type="essay">
+    <name>
+      <text>NNDL_2026_10_07_LE_35</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;A research team has a small labelled set of chest X-rays in two classes: normal and pneumonia. It has access to a CNN pretrained on a large image dataset with many unrelated classes. The team wants to adapt this model while limiting overfitting.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;A. Architecture and transfer (3 points):&lt;/strong&gt; Explain why a CNN is appropriate, how you would adapt its final classifier, and which pretrained parameters you would initially freeze or train.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;B. Training and evaluation (3 points):&lt;/strong&gt; Describe a suitable loss and optimization setup, one appropriate way to reduce overfitting, and a procedure for selecting and evaluating the model without tuning on the test set.&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>6</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_LE_35</idnumber>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>20</responsefieldlines>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <graderinfo format="html">
+      <text>&lt;ul&gt;&lt;li&gt;A1: CNN locality/spatial structure and shared filters make it appropriate for images.&lt;/li&gt;&lt;li&gt;A2: replace the original classifier with an output appropriate to binary classification; accept two logits with cross-entropy or one logit with a compatible binary loss.&lt;/li&gt;&lt;li&gt;A3: initially freeze the pretrained backbone and train the new head; accept justified partial fine-tuning with appropriate care for limited data.&lt;/li&gt;&lt;li&gt;B1: compatible loss and gradient-based optimizer, with sensible learning-rate reasoning (0.5 each).&lt;/li&gt;&lt;li&gt;B2: explain one appropriate measure such as label-preserving augmentation, weight decay, dropout or early stopping.&lt;/li&gt;&lt;li&gt;B3: validation for selection and a held-out test set for final evaluation; use metrics appropriate to the class distribution.&lt;/li&gt;&lt;/ul&gt;</text>
+    </graderinfo>
+  </question>
+  <question type="essay">
+    <name>
+      <text>NNDL_2026_10_07_LE_36</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;&lt;strong&gt;Two CNN models&lt;/strong&gt; achieve similar accuracy on medical images:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Model A&lt;/strong&gt; may rely on an informative marker printed near the image border.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Model B&lt;/strong&gt; appears to rely on features in the anatomical region of interest.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;A. Interpreting predictions (3 points)&lt;/strong&gt;&lt;br /&gt;Explain how occlusion tests, saliency maps and Grad-CAM can help identify which image features influence a model’s predictions.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;B. Bias and transfer to new data (3 points)&lt;/strong&gt;&lt;br /&gt;Both models perform well on separate training, validation and test datasets from the same hospital. At another hospital, the border marker is absent or used differently.&lt;/p&gt;
+&lt;p&gt;Explain why &lt;strong&gt;Model A&lt;/strong&gt; may make unreliable predictions there, despite its good original test results. Why might &lt;strong&gt;Model B&lt;/strong&gt; be preferable, and what does this illustrate about applying trained models to new data?&lt;/p&gt;</text>
+    </questiontext>
+    <defaultgrade>6</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>NNDL_2026_10_07_LE_36</idnumber>
+    <responseformat>editor</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>20</responsefieldlines>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <graderinfo format="html">
+      <text>&lt;ul&gt;&lt;li&gt;A1 (1 point): occlusion hides or changes image regions and measures the resulting change in the relevant prediction score.&lt;/li&gt;&lt;li&gt;A2 (1 point): saliency maps use gradients of a class score with respect to input pixels to indicate local sensitivity.&lt;/li&gt;&lt;li&gt;A3 (1 point): Grad-CAM combines convolutional feature maps with class-related gradient weights to localize regions influencing a prediction; a conceptual explanation is sufficient.&lt;/li&gt;&lt;li&gt;B1 (1 point): Model A may have learned a correlation between the marker and the label instead of medically relevant features. If the marker is absent or used differently, that correlation can fail and predictions may become unreliable.&lt;/li&gt;&lt;li&gt;B2 (1 point): training, validation and test data from the same hospital can share the marker-label correlation. Separate test data and control of overfitting within that setting do not necessarily expose this bias.&lt;/li&gt;&lt;li&gt;B3 (1 point): Model B may be preferable because its anatomical features are more relevant to the task and may transfer better. Reliability on data from another setting is not guaranteed by original test results and needs evaluation there. Do not require a claim that Model B is unbiased or guaranteed to transfer.&lt;/li&gt;&lt;/ul&gt;</text>
+    </graderinfo>
+  </question>
+</quiz>
